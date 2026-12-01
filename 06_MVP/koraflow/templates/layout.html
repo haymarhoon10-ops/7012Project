@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5e37">
+<title>{{template "title" .}}</title>
+{{block "og" .}}
+<meta name="description" content="Organize casual football from your WhatsApp group. Players tap I'm in, pay their share to lock a spot, and drop-outs are replaced from the waitlist.">
+<meta property="og:site_name" content="KoraFlow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoraFlow · turn maybe into confirmed players">
+<meta property="og:description" content="Organize casual football from your WhatsApp group: I'm in, pay to lock, waitlist and balanced teams.">
+{{with .URL}}<meta property="og:url" content="{{.}}">{{end}}
+{{with .OGImage}}<meta property="og:image" content="{{.}}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{{end}}
+<meta name="twitter:card" content="summary_large_image">
+{{end}}
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css?v=3">
+<script src="/static/app.js?v=3" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#fff"/><path d="M32 19l10 7.5-3.8 12H25.8L22 26.5z" fill="#0b5e37"/><path d="M32 6v13M42 26.5l13-4M38.2 38.5l7.5 11M25.8 38.5l-7.5 11M22 26.5l-13-4" stroke="#0b5e37" stroke-width="3" fill="none"/></svg>KoraFlow</a>
+  <nav><a href="/">Games</a><a href="/venues">Venues</a><a href="/about">About</a></nav>
+</div></header>
+<main class="wrap">
+{{template "content" .}}
+</main>
+<footer>KoraFlow · student MVP, Bahrain Polytechnic IT7012 · <a href="/about">How it works</a></footer>
+</body>
+</html>

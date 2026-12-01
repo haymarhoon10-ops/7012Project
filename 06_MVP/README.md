@@ -1,5 +1,7 @@
 # KoraFlow MVP
 
+**New: real multi-phone app in Go** in `koraflow/` (each tester uses their own phone; see `koraflow/README.md`). The single-file prototype below is kept for reference.
+
 A working web app in one file: `app/index.html`. Open it in any phone or laptop browser. Nothing to install.
 
 **Working link (after GitHub Pages is switched on):** `https://haymarhoon10-ops.github.io/7012Project/06_MVP/app/`

@@ -1,0 +1,31 @@
+# Fly.io config. Change "app" to a unique name before the first deploy.
+app = "koraflow"
+primary_region = "fra"
+
+[build]
+
+[env]
+  DB_PATH = "/data/koraflow.db"
+  PORT = "8080"
+
+[[mounts]]
+  source = "koraflow_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

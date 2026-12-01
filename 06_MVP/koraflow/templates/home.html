@@ -1,0 +1,84 @@
+{{define "title"}}KoraFlow · organize football from your WhatsApp group{{end}}
+{{define "content"}}
+{{with .Flash}}<div class="toast" role="status">{{.}}</div>{{end}}
+{{if .Upcoming}}
+<div class="card">
+  <h2>Your games</h2>
+  {{range .Upcoming}}
+  <a class="game-link" href="/g/{{.ID}}">
+    <div class="when"><span>{{wk .Kickoff}}</span><b>{{dnum .Kickoff}}</b><span>{{mon .Kickoff}}</span></div>
+    <div class="grow">
+      <div class="pname">{{.Title}}</div>
+      <div class="sub">{{.Venue}} · {{clock .Kickoff}}{{if .Admin}} · organizer{{end}}</div>
+    </div>
+    {{if .Cancelled}}<span class="tag out">Cancelled</span>{{else if .Prepaid}}<span class="tag locked">Paid</span>{{else}}<span class="tag in">{{.In}}/{{.Needed}}</span>{{end}}
+  </a>
+  {{end}}
+</div>
+{{end}}
+
+<div class="card hero" id="create">
+  {{if not .Upcoming}}<h1>Turn "maybe" into confirmed players</h1>
+  <p class="lead">Create a game, drop the link in your WhatsApp group, and let every player confirm and pay their share themselves.</p>{{else}}<h2>Create a game</h2>{{end}}
+  <form method="post" action="/games" style="margin-top:6px">
+    {{with .Form.Error}}<div class="err" role="alert">{{.}}</div>{{end}}
+    <label for="title">Game name</label>
+    <input type="text" id="title" name="title" required maxlength="60" placeholder="Thursday 5-a-side" value="{{.Form.Title}}" dir="auto">
+    <div class="row2">
+      <div><label for="venue">Venue</label>
+        <input type="text" id="venue" name="venue" required maxlength="60" placeholder="Isa Town pitch" value="{{.Form.Venue}}" dir="auto"></div>
+      <div><label for="cost">Pitch price for the slot (BHD)</label>
+        <input type="number" id="cost" name="cost" required min="1" max="1000" step="0.5" inputmode="decimal" value="{{.Form.Cost}}"></div>
+    </div>
+    <div class="row2">
+      <div><label for="kickoff">Kick-off</label>
+        <input type="datetime-local" id="kickoff" name="kickoff" required value="{{.Form.Kickoff}}"></div>
+      <div><label for="deadline">Reply deadline</label>
+        <input type="datetime-local" id="deadline" name="deadline" required value="{{.Form.Deadline}}">
+        <div class="hint">Maybes are released at this time.</div></div>
+    </div>
+    <label for="needed">Format</label>
+    <select id="needed" name="needed">{{range .Formats}}<option value="{{.N}}"{{if eq .N $.Form.Needed}} selected{{end}}>{{.Label}}</option>{{end}}</select>
+    <div class="row2">
+      <div><label for="organizer">Your name</label>
+        <input type="text" id="organizer" name="organizer" required maxlength="30" autocomplete="given-name" value="{{.Form.Organizer}}" dir="auto"></div>
+      <div><label for="skill">Your level (for balanced teams)</label>
+        <select id="skill" name="skill">
+          <option value="1"{{if eq .Form.Skill 1}} selected{{end}}>1 · Just for fun</option>
+          <option value="2"{{if eq .Form.Skill 2}} selected{{end}}>2 · Casual</option>
+          <option value="3"{{if eq .Form.Skill 3}} selected{{end}}>3 · Decent</option>
+          <option value="4"{{if eq .Form.Skill 4}} selected{{end}}>4 · Good</option>
+          <option value="5"{{if eq .Form.Skill 5}} selected{{end}}>5 · Very strong</option>
+        </select></div>
+    </div>
+    <label class="check" style="margin-top:16px"><input type="checkbox" name="pay_lock" value="1"{{if .Form.PayLock}} checked{{end}}>
+      <span>Players pay their share to lock a spot<br><span class="hint">Switch off for a reliable group that settles up later.</span></span></label>
+    <label for="pay_to">Where players send money (optional)</label>
+    <input type="text" id="pay_to" name="pay_to" maxlength="60" placeholder="BenefitPay number, e.g. 3xxx xxxx" value="{{.Form.PayTo}}">
+    <div class="hint">Shown to everyone with the game link. Payments stay in BenefitPay: you mark each player as paid.</div>
+    <button type="submit" class="full" style="margin-top:18px">Create game and get the link</button>
+  </form>
+</div>
+
+{{if not .Upcoming}}
+<div class="card">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><span>Share one link to the group. No app, no sign-up.</span></li>
+    <li><span>Players tap <b>I'm in</b> or <b>Maybe</b>. Maybes are released at the deadline.</span></li>
+    <li><span>Each player sends their share and the organizer confirms it. Paid spots are locked.</span></li>
+    <li><span>Drop-outs are replaced from the waitlist, and teams are balanced by level.</span></li>
+  </ol>
+</div>
+{{end}}
+
+{{if .Past}}
+<div class="card">
+  <h2>Past games</h2>
+  {{range .Past}}
+  <a class="game-link" href="/g/{{.ID}}"><div class="grow"><div class="pname">{{.Title}}</div><div class="sub">{{.Venue}} · {{when .Kickoff}}</div></div>
+    {{if .Cancelled}}<span class="tag out">Cancelled</span>{{else if .Prepaid}}<span class="tag locked">Paid</span>{{else}}<span class="tag wait">{{.In}}/{{.Needed}}</span>{{end}}</a>
+  {{end}}
+</div>
+{{end}}
+{{end}}

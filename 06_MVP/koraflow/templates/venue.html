@@ -1,0 +1,34 @@
+{{define "title"}}{{.V.Name}} · KoraFlow venue view{{end}}
+{{define "content"}}
+{{with .Flash}}<div class="toast" role="status">{{.}}</div>{{end}}
+<div class="card">
+  <a class="small" href="/venues">← All venues</a>
+  <h1 dir="auto">{{.V.Name}}</h1>
+  <p class="muted small" style="margin-top:0">Bookings that KoraFlow brought to this venue.</p>
+  <div class="stats">
+    <div class="stat"><b>{{.Prepaid}}</b><span>fully prepaid bookings</span></div>
+    <div class="stat"><b>{{.Value}}</b><span>BHD paid before kick-off</span></div>
+    <div class="stat"><b>{{.Refills}}</b><span>drop-outs refilled from waitlists</span></div>
+  </div>
+</div>
+<div class="card">
+  <h2>Bookings</h2>
+  <table>
+    <tr><th>Game</th><th>Status</th><th class="num">Slot</th><th class="num">Fee</th></tr>
+    {{range .Rows}}<tr><td><a href="/g/{{.ID}}" dir="auto">{{.Title}}</a><br><span class="tiny muted">{{when .Kickoff}}</span></td>
+      <td><span class="tag {{.Class}}">{{.Status}}</span></td><td class="num">{{bhd .CostFils}}</td><td class="num">{{.Commission}}</td></tr>
+    {{else}}<tr><td colspan="4" class="muted">No bookings yet.</td></tr>{{end}}
+  </table>
+  <p class="small" style="margin-bottom:0">KoraFlow fee so far: <b>{{.Commission}}</b>{{if .V.Trial}} (free trial){{end}}</p>
+</div>
+<div class="card">
+  <h2>Terms</h2>
+  <form method="post" action="/venues/{{.V.Slug}}">
+    <label for="rate">Commission on new, prepaid bookings only</label>
+    <select id="rate" name="rate">{{range .Rates}}<option value="{{.}}"{{if eq . $.V.RateBP}} selected{{end}}>{{if eq . 300}}3%{{else if eq . 400}}4%{{else}}5%{{end}}</option>{{end}}</select>
+    <label class="check" style="margin-top:14px"><input type="checkbox" name="trial" value="1"{{if .V.Trial}} checked{{end}}><span>Free trial period (no commission)</span></label>
+    <button class="sm" style="margin-top:12px">Save terms</button>
+  </form>
+  <p class="hint">Commission is never charged on the venue's existing regulars, as both venues asked in our interviews.</p>
+</div>
+{{end}}

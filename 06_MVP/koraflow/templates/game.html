@@ -1,0 +1,264 @@
+{{define "title"}}{{.G.Title}} · KoraFlow{{end}}
+{{define "og"}}
+<meta name="description" content="{{.OGDesc}}">
+<meta property="og:site_name" content="KoraFlow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{.OGTitle}}">
+<meta property="og:description" content="{{.OGDesc}}">
+<meta property="og:url" content="{{.URL}}">
+<meta property="og:image" content="{{.OGImage}}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{.OGTitle}}">
+<meta name="twitter:card" content="summary_large_image">
+{{end}}
+{{define "content"}}
+{{$g := .G}}
+<div id="live" hidden data-poll="/g/{{$g.ID}}/v" data-version="{{$g.Version}}"></div>
+{{with .Flash}}<div class="toast" role="status">{{.}}</div>{{end}}
+
+{{if .New}}
+<div class="card" style="border-color:var(--brand)">
+  <h2>🎉 Game created</h2>
+  <p class="small">Send the link to your WhatsApp group. Players tap it, add their name and reply. You're already in as the organizer.</p>
+  <div class="note warn small"><b>Save your organizer link</b>This phone is set up as organizer. To manage the game from another phone, or to add a co-organizer, use the private link in the Organizer section below.</div>
+</div>
+{{end}}
+
+<!-- Game summary -->
+<div class="card">
+  <div class="h2row"><span class="pill {{.StatusClass}}">{{.Status}}</span><span class="tiny muted">by {{$g.Organizer}}</span></div>
+  <h1 dir="auto">{{$g.Title}}</h1>
+  <ul class="meta">
+    <li><span class="ic">📍</span><span dir="auto">{{$g.Venue}}</span></li>
+    <li><span class="ic">🕘</span><span>{{when $g.Kickoff}} <span class="muted small">· {{rel $g.Kickoff .Now}}</span></span></li>
+    <li><span class="ic">⏳</span><span>{{if .DeadlinePassed}}Replies closed{{else}}Reply by {{when $g.Deadline}} <span class="muted small">· {{rel $g.Deadline .Now}}</span>{{end}}</span></li>
+    <li><span class="ic">⚽</span><span>{{formatLabel $g.Needed}}{{if ne $g.Needed $g.OrigNeeded}} <span class="muted small">(re-planned from {{$g.OrigNeeded}})</span>{{end}}</span></li>
+  </ul>
+  <div class="progress">
+    <div class="nums">
+      <div class="big">{{.In}}<small> / {{$g.Needed}} in</small></div>
+      <div class="each">{{.Share}}<small>each · pitch {{.Cost}}</small></div>
+    </div>
+    <div class="bar" role="img" aria-label="{{.In}} of {{$g.Needed}} in, {{.Paid}} paid"><i style="width:{{.Pct}}%"></i>{{if $g.PayLock}}<b style="width:{{.PaidPct}}%"></b>{{end}}</div>
+    {{if $g.PayLock}}<div class="legend"><span class="l-paid">{{.Paid}} paid</span><span class="l-in">{{.In}} in</span>{{if .Waiting}}<span>{{.Waiting}} waiting</span>{{end}}</div>{{else if .Waiting}}<div class="legend"><span>{{.Waiting}} on the waitlist</span></div>{{end}}
+  </div>
+  {{if $g.Cancelled}}<div class="note bad"><b>This game was cancelled.</b>Anyone who paid will be refunded by {{$g.Organizer}}.</div>
+  {{else if $g.PrepaidAt}}<div class="note good"><b>Booking confirmed ✅</b>Every spot is paid, so the pitch is fully prepaid.</div>{{end}}
+  <div class="btns">
+    <a class="btn wa" href="{{.WAInvite}}" target="_blank" rel="noopener">{{template "wa-icon"}}Share to WhatsApp</a>
+    <button type="button" class="ghost" data-copy="{{.URL}}" data-copied="Link copied. Paste it in your group.">Copy link</button>
+  </div>
+</div>
+
+<!-- Your spot -->
+<div class="card" id="me">
+  {{if .Me}}{{$me := .Me}}
+  <div class="h2row"><h2>Your spot</h2>{{with .MeRow}}<span class="tag {{.TagClass}}">{{.Tag}}</span>{{end}}</div>
+  <p class="small" style="margin-top:-4px">Replying as <b dir="auto">{{$me.Name}}</b>.
+  {{if eq $me.Status "in"}}{{if not $g.PayLock}}You're in. See you on the pitch!{{else if $g.FullyPaid $me}}Your spot is paid and locked 🔒{{end}}
+  {{else if eq $me.Status "wait"}}The game is full. You'll move up automatically if someone drops out.
+  {{else if eq $me.Status "maybe"}}{{if not .DeadlinePassed}}Decide before {{when $g.Deadline}}, when maybes are released.{{end}}
+  {{else if eq $me.Status "out"}}You're out of this game.{{end}}</p>
+
+  {{if .MyDue}}
+  <div class="note{{if $me.Claimed}} good{{end}}">
+    {{if $me.Claimed}}<b>Waiting for {{$g.Organizer}} to confirm</b>You said you sent {{.MyDue}}. Your spot locks once {{$g.Organizer}} confirms it arrived.
+    {{else if and $me.Organizer $.Admin}}<b>Your own share: {{.MyDue}}</b>You're collecting the money, so mark your own share as paid when you're ready.
+      <form method="post" action="/g/{{$g.ID}}/org" style="margin-top:10px"><input type="hidden" name="action" value="confirm"><input type="hidden" name="pid" value="{{$me.ID}}"><button class="full">Mark my share paid</button></form>
+    {{else}}<b>{{if $me.PaidFils}}Top-up due: {{.MyDue}}{{else}}Pay {{.MyDue}} to lock your spot{{end}}</b>
+      Send it by BenefitPay to {{if $g.PayTo}}{{$g.Organizer}}:{{else}}{{$g.Organizer}}, then tap "I've sent it".{{end}}
+      {{with $g.PayTo}}<div class="payto"><span class="num">{{.}}</span><button type="button" class="sm soft" data-copy="{{.}}" data-copied="Number copied">Copy</button></div>Then tap "I've sent it".{{end}}
+      <form method="post" action="/g/{{$g.ID}}/me" style="margin-top:10px"><input type="hidden" name="action" value="sent"><button class="full">I've sent {{.MyDue}}</button></form>
+      <div class="hint">If the game is cancelled, or someone takes your spot after you drop out, you get your money back.</div>
+    {{end}}
+  </div>
+  {{end}}
+
+  {{if and (not $g.Cancelled) (not .Started)}}
+  <form method="post" action="/g/{{$g.ID}}/me" class="seg" style="margin-top:10px">
+    <button name="action" value="in" class="{{if eq $me.Status "in"}}on-in{{else if eq $me.Status "wait"}}on-wait{{end}}"{{if eq2 $me.Status "in" "wait"}} disabled{{end}}>{{if eq $me.Status "wait"}}Waiting{{else}}I'm in{{end}}</button>
+    <button name="action" value="maybe" class="{{if eq $me.Status "maybe"}}on-maybe{{end}}"{{if or (eq $me.Status "maybe") .DeadlinePassed ($g.Locked $me)}} disabled{{end}}>Maybe</button>
+    <button name="action" value="out" class="{{if eq $me.Status "out"}}on-out{{end}}"{{if eq $me.Status "out"}} disabled{{end}}{{if $g.Locked $me}} data-confirm="You've paid for your spot. If you drop out, you're refunded once someone takes your place. Drop out?"{{end}}>Can't play</button>
+  </form>
+  {{end}}
+  <form method="post" action="/g/{{$g.ID}}/me" class="inline" style="margin-top:12px">
+    <input type="hidden" name="action" value="skill">
+    <label for="myskill" style="margin:0;white-space:nowrap">My level</label>
+    <select id="myskill" name="skill" data-autosubmit>
+      {{range .Skills}}<option value="{{.}}"{{if eq . $me.Skill}} selected{{end}}>{{.}} · {{skillName .}}</option>{{end}}
+    </select>
+    <noscript><button class="sm soft">Save</button></noscript>
+  </form>
+
+  {{else if $g.Cancelled}}
+  <h2>This game was cancelled</h2>
+  {{else if .Started}}
+  <h2>This game has kicked off</h2><p class="muted small">Replies are closed.</p>
+  {{else}}
+  <h2>Are you playing?</h2>
+  <form method="post" action="/g/{{$g.ID}}/join">
+    <label for="name">Your name</label>
+    <input type="text" id="name" name="name" required maxlength="30" autocomplete="given-name" placeholder="Name your group knows you by" dir="auto">
+    <label for="skill">Your level <span class="tiny">(only used to balance teams)</span></label>
+    <select id="skill" name="skill">{{range .Skills}}<option value="{{.}}"{{if eq . 3}} selected{{end}}>{{.}} · {{skillName .}}</option>{{end}}</select>
+    <div class="seg" style="margin-top:14px">
+      <button name="intent" value="in" class="primary">{{if .Full}}Join waitlist{{else}}I'm in{{end}}</button>
+      <button name="intent" value="maybe"{{if .DeadlinePassed}} disabled{{end}}>Maybe</button>
+      <button name="intent" value="out">Can't play</button>
+    </div>
+    <p class="hint">No sign-up. Your name is saved on this phone so you can change your reply later.{{if $g.PayLock}} After "I'm in", send your share of {{.Share}} to lock your spot.{{end}}</p>
+  </form>
+  {{end}}
+</div>
+
+{{if .Admin}}
+<!-- Organizer -->
+<div class="card" id="org" style="border-color:var(--brand)">
+  <div class="h2row"><h2>Organizer</h2><span class="pill good">Only you see this</span></div>
+
+  {{range .Claims}}
+  <form method="post" action="/g/{{$g.ID}}/org" class="todo">
+    <input type="hidden" name="pid" value="{{.P.ID}}">
+    <div class="grow"><b dir="auto">{{.P.Name}}</b> says they sent {{.Due}}. Check BenefitPay.</div>
+    <button class="sm" name="action" value="confirm">Confirm</button>
+  </form>
+  {{end}}
+  {{with .TopUps}}
+  <div class="todo warn"><div class="grow"><b>{{len .}} player{{if gt (len .) 1}}s owe{{else}} owes{{end}} a top-up</b> of {{(index . 0).Due}} after the re-plan. Mark each one from the ⋯ menu in the player list when it arrives.</div></div>
+  {{end}}
+  {{range .Refunds}}
+  <form method="post" action="/g/{{$g.ID}}/org" class="todo warn">
+    <input type="hidden" name="pid" value="{{.P.ID}}">
+    <div class="grow">Refund <b>{{bhd .P.RefundFils}}</b> to <b dir="auto">{{.P.Name}}</b> by BenefitPay.</div>
+    <button class="sm" name="action" value="refunded">Done</button>
+  </form>
+  {{end}}
+
+  {{if and .ShowReplan .DeadlinePassed}}
+  <div class="note warn"><b>Short by {{.SpotsLeft}} player{{if ne .SpotsLeft 1}}s{{end}}</b>
+    {{if .Replan}}Switch to a smaller format with the {{.In}} players who are in, or cancel and refund.{{else}}Too few players for a smaller format. Nudge the group or cancel.{{end}}
+    <form method="post" action="/g/{{$g.ID}}/org" class="stack" style="margin-top:10px">
+      <input type="hidden" name="action" value="replan">
+      {{range .Replan}}<button class="ghost" name="n" value="{{.N}}" data-confirm="Switch to {{.Label}}? Each share becomes {{.Per}}.">Switch to {{.Label}} · {{.Per}} each</button>{{end}}
+    </form>
+  </div>
+  {{end}}
+
+  {{if not $g.Cancelled}}
+  <div class="btns" style="margin-top:8px">
+    {{if or .SpotsLeft (and $g.PayLock (lt .Paid $g.Needed))}}<a class="btn wa" href="{{.WANudge}}" target="_blank" rel="noopener">{{template "wa-icon"}}{{if .SpotsLeft}}Ask the group for {{.SpotsLeft}} more{{else}}Remind the group to pay{{end}}</a>{{end}}
+  </div>
+  {{end}}
+
+  <details class="more" id="orgtools" style="margin-top:10px">
+    <summary>More organizer tools</summary>
+    <div class="tool">
+      <p>Add a player who replied in the group instead of opening the link. If they open the link later with the same name, the spot becomes theirs.</p>
+      <form method="post" action="/g/{{$g.ID}}/org" class="inline">
+        <input type="hidden" name="action" value="add">
+        <input type="text" name="name" placeholder="Name" maxlength="30" required dir="auto">
+        <select name="skill" style="max-width:90px">{{range .Skills}}<option value="{{.}}"{{if eq . 3}} selected{{end}}>{{.}}</option>{{end}}</select>
+        <button class="sm">Add</button>
+      </form>
+    </div>
+    {{if and (not $g.Closed) (not $g.Cancelled)}}
+    <div class="tool">
+      <p>Close replies now instead of waiting for {{when $g.Deadline}}. Maybes are released and the waitlist fills open spots.</p>
+      <form method="post" action="/g/{{$g.ID}}/org"><button class="soft sm" name="action" value="close" data-confirm="Close replies now? Everyone on maybe will be released.">Close replies now</button></form>
+    </div>
+    {{end}}
+    {{if and $g.PayLock .DeadlinePassed (not $g.Cancelled) (lt .Paid .In)}}
+    <div class="tool">
+      <p>Release players who said "I'm in" but haven't paid, so people on the waitlist can take their spots.</p>
+      <form method="post" action="/g/{{$g.ID}}/org"><button class="soft sm" name="action" value="release" data-confirm="Release every unpaid player?">Release unpaid players</button></form>
+    </div>
+    {{end}}
+    {{if and .ShowReplan (not .DeadlinePassed) .Replan}}
+    <div class="tool">
+      <p>Re-plan to a smaller format now.</p>
+      <form method="post" action="/g/{{$g.ID}}/org" class="stack"><input type="hidden" name="action" value="replan">
+        {{range .Replan}}<button class="soft sm" name="n" value="{{.N}}" data-confirm="Switch to {{.Label}}? Each share becomes {{.Per}}.">{{.Label}} · {{.Per}} each</button>{{end}}</form>
+    </div>
+    {{end}}
+    <div class="tool">
+      <p>Your private organizer link. Open it on another phone, or send it to a co-organizer. Anyone with it can manage this game.</p>
+      <div class="btns"><button type="button" class="soft sm" data-copy="{{.AdminURL}}" data-copied="Organizer link copied. Keep it private.">Copy organizer link</button>
+        <a class="btn soft sm" href="{{.WAShareAdmin}}" target="_blank" rel="noopener">Send to a co-organizer</a></div>
+    </div>
+    <div class="tool">
+      <p>Demo tools for a live demo or a test on one phone.</p>
+      <form method="post" action="/g/{{$g.ID}}/org" class="btns">
+        <button class="soft sm" name="action" value="demo">Add 5 demo players</button>
+        {{if $g.PayLock}}<button class="soft sm" name="action" value="demopay">Demo players pay</button>{{end}}
+      </form>
+    </div>
+    {{if not $g.Cancelled}}
+    <div class="tool">
+      <p>Cancel the game. Everyone who paid will be listed for a refund.</p>
+      <form method="post" action="/g/{{$g.ID}}/org"><button class="badghost sm" name="action" value="cancel" data-confirm="Cancel this game for everyone? This can't be undone.">Cancel game</button></form>
+    </div>
+    {{end}}
+  </details>
+</div>
+{{end}}
+
+<!-- Players -->
+<div class="card" id="players">
+  <h2>Players</h2>
+  {{range .Groups}}
+  <div class="group-h">{{.Title}}</div>
+  <ul class="list">
+    {{range .Rows}}
+    <li class="{{if eq .P.Status "out"}}dim{{end}}">
+      <div class="av {{.TagClass}}">{{initial .P.Name}}</div>
+      <div class="grow">
+        <div class="pname" dir="auto">{{.P.Name}}{{if .IsMe}}<span class="you">YOU</span>{{end}}</div>
+        <div class="sub"><span class="dots" title="Level {{.P.Skill}}">{{stars .P.Skill}}</span>{{with .Note}} · {{.}}{{end}}</div>
+      </div>
+      <span class="tag {{.TagClass}}">{{.Tag}}</span>
+      {{if and $.Admin (or .CanConfirm .CanUndo .CanRefund .CanRemove)}}
+      <details class="menu"><summary aria-label="Actions for {{.P.Name}}">⋯</summary>
+        <form method="post" action="/g/{{$g.ID}}/org" class="pop">
+          <input type="hidden" name="pid" value="{{.P.ID}}">
+          {{if .CanConfirm}}<button name="action" value="confirm">✅ Mark paid ({{.Due}})</button>{{end}}
+          {{if .CanRefund}}<button name="action" value="refunded">↩️ Mark refunded ({{bhd .P.RefundFils}})</button>{{end}}
+          {{if .CanUndo}}<button name="action" value="undo" data-confirm="Remove {{.P.Name}}'s recorded payment?">Undo payment</button>{{end}}
+          {{if .CanRemove}}<button name="action" value="remove" class="danger" data-confirm="Remove {{.P.Name}} from the game?">Remove from game</button>{{end}}
+        </form>
+      </details>
+      {{end}}
+    </li>
+    {{end}}
+  </ul>
+  {{end}}
+</div>
+
+<!-- Teams -->
+{{if and (ge .In 2) (not $g.Cancelled)}}
+<div class="card" id="teams">
+  <div class="h2row"><h2>Teams</h2>{{if $g.Teams}}<span class="tiny muted">{{$g.Teams.SA}} vs {{$g.Teams.SB}} level points</span>{{end}}</div>
+  {{if $g.Teams}}
+  <div class="teams">
+    <div class="team a"><h3>Team A</h3><ol>{{range .TeamA}}<li dir="auto">{{.P.Name}}</li>{{end}}</ol></div>
+    <div class="team"><h3>Team B</h3><ol>{{range .TeamB}}<li dir="auto">{{.P.Name}}</li>{{end}}</ol></div>
+  </div>
+  {{else}}<p class="muted small">{{if .Admin}}Make two teams with level totals as close as possible.{{else}}{{$g.Organizer}} will post balanced teams here.{{end}}</p>{{end}}
+  <div class="btns" style="margin-top:12px">
+    {{if .Admin}}<form method="post" action="/g/{{$g.ID}}/org" style="display:contents"><button class="{{if $g.Teams}}soft{{else}}ghost{{end}}" name="action" value="teams">{{if $g.Teams}}Reshuffle{{else}}Make balanced teams{{end}}</button></form>{{end}}
+    {{if $g.Teams}}<a class="btn wa" href="{{.WATeams}}" target="_blank" rel="noopener">{{template "wa-icon"}}Share teams</a>{{end}}
+  </div>
+</div>
+{{end}}
+
+<!-- Activity -->
+<div class="card">
+  <details class="more" id="activity">
+    <summary>Activity ({{len .Events}})</summary>
+    <ul class="log">{{range .Events}}<li><time>{{wk .At}} {{clock .At}}</time><span dir="auto">{{.Msg}}</span></li>{{end}}</ul>
+  </details>
+</div>
+{{end}}
+
+{{define "wa-icon"}}<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.2z"/></svg>{{end}}

@@ -1,0 +1,8 @@
+{{define "title"}}{{.Title}} · KoraFlow{{end}}
+{{define "content"}}
+<div class="card">
+  <h1>{{.Title}}</h1>
+  <p class="muted">{{.Text}}</p>
+  <div class="btns" style="margin-top:14px">{{with .Link}}<a class="btn" href="{{.}}">{{$.LinkText}}</a>{{end}}<a class="btn ghost" href="/">Go to KoraFlow</a></div>
+</div>
+{{end}}

@@ -1,0 +1,13 @@
+{{define "title"}}Venues · KoraFlow{{end}}
+{{define "content"}}
+<div class="card hero">
+  <h1>Venue view</h1>
+  <p class="lead">What a pitch owner sees: the bookings KoraFlow brought, paid before kick-off.</p>
+</div>
+<div class="card">
+  <h2>Venues with KoraFlow games</h2>
+  {{range .Venues}}
+  <a class="game-link" href="/venues/{{.Slug}}"><div class="grow"><div class="pname" dir="auto">{{.Name}}</div><div class="sub">{{.Games}} game{{if ne .Games 1}}s{{end}}</div></div><span class="muted">›</span></a>
+  {{else}}<p class="muted small">No games yet. <a href="/">Create the first one.</a></p>{{end}}
+</div>
+{{end}}
