@@ -49,7 +49,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 - **To do:** re-score after validation.
 - **Files:** `02_Idea_Evaluation/Idea_Evaluation_Matrix.xlsx`
 
-### 3. Customer and market validation: 🟡
+### 3. Customer and market validation: ✅
 - **Course file:** `Session 2 - Activity Part 2 (1).docx`
 - **Produce:** target customers, personas (players and venues), 30 survey responses (10 per member), at least 3 interviews (1 organizer, 2 pitch owners), competitor analysis, findings, proceed/refine/pivot decision, and what changed.
 - **Done:**
@@ -57,22 +57,26 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
   - ✅ Google Form survey script (includes the concept page)
   - ✅ Milestone 3 pack: form setup, share messages, targets, evidence list and tracker
   - ✅ Competitor analysis
-- **To do:** collect real responses and interviews, then write the personas and the validation report.
+  - ✅ 30 valid survey responses, 2 venue interviews (23 Nov) and 2 organizer interviews (25 and 29 Nov), with anonymised call logs
+  - ✅ Validation report complete: decision is **Refine** (beachhead narrowed to larger groups, pay-to-lock kept, live cost per head dropped)
 - **Files:** `03_Market_Validation/`
 
-### 4. Business Model Canvas: ⬜
+### 4. Business Model Canvas: 🟡 draft done
 - **Course file:** `Entrepreneurial_Path_and_Business_Model_Canvas_Practical.docx`
 - **Produce:** entrepreneurial path, business and revenue model, all 9 blocks consistent with the research and the finances.
+- **Done:** canvas (`KoraFlow_Business_Model_Canvas.pdf` / `.png`) and completed workbook (`KoraFlow_BMC_Workbook.pdf`). Path chosen: side business. **Team to confirm** the path and add the peer feedback.
 - **Files:** `04_BMC/`
 
-### 5. Financial plan: ⬜
+### 5. Financial plan: 🟡 draft done
 - **Course files:** `Startup_One_Year_Projection.xlsx` (Inputs tab only), `Projection_File_Short_Guide.docx`
 - **Produce:** start-up costs, funding, sales forecast (bookings × pitch price × commission %), expenses in BHD, and a 3-year profit and loss.
+- **Done:** template filled (`KoraFlow_Financial_Projection.xlsx`, Inputs tab + Assumptions + 3-Year P&L sheets) and `KoraFlow_Financial_Plan.pdf`. Year 1 −445, Year 2 +2,154, Year 3 +5,376 BHD. **Team to check** the assumptions (venue numbers, gateway fee).
 - **Files:** `05_Financials/`
 
-### 6. MVP and user testing: ⬜
+### 6. MVP and user testing: 🟡 app built, tests outstanding
 - **Course file:** `IT7012_MVP_Development_Workbook - Part 1.docx`
 - **Produce:** a working web app (WhatsApp game link, I'm in / maybe-deadline, pay-to-lock, live cost per head, waitlist, balanced teams, re-plan, venue view), tests with 5 users, and improvements.
+- **Done:** working web app `06_MVP/app/index.html`, MVP plan and user-test record sheets. **To do:** test with at least 5 real users, fill in Section 7, then one improvement round.
 - **Files:** `06_MVP/`
 
 ### 7. Marketing and go-to-market: ⬜ (not marked on its own)

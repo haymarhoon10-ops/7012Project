@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KoraFlow MVP</title>
+<meta name="description" content="KoraFlow MVP: turn 'maybe' into confirmed players for casual football games.">
+<style>
+  :root {
+    --bg: #f4f6f3; --card: #ffffff; --ink: #1b2420; --muted: #5d6b64; --line: #dde3df;
+    --brand: #13804b; --brand-ink: #ffffff; --brand-soft: #e3f3ea;
+    --warn: #a35c00; --warn-soft: #fff1dc; --bad: #b3261e; --bad-soft: #fde7e5;
+    --info: #1f5fa8; --info-soft: #e5eefa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111613; --card: #1a211d; --ink: #e8eee9; --muted: #9aa8a0; --line: #2c3631;
+      --brand: #3fbf7f; --brand-ink: #08130d; --brand-soft: #1d3326;
+      --warn: #f0a94b; --warn-soft: #3a2a12; --bad: #ff8a80; --bad-soft: #3b1c1a;
+      --info: #8ab8f0; --info-soft: #18263a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header.top { background: var(--brand); color: var(--brand-ink); padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  header.top a { color: inherit; text-decoration: none; }
+  header.top .logo { font-weight: 800; font-size: 19px; letter-spacing: .3px; }
+  header.top nav a { margin-left: 14px; font-size: 14px; opacity: .9; }
+  header.top nav a.on { text-decoration: underline; opacity: 1; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 14px; }
+  h1 { font-size: 21px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 0 0 10px; }
+  .muted { color: var(--muted); } .small { font-size: 13px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 3px; }
+  input, select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--ink); font: inherit; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button, .btn { display: inline-block; border: 0; border-radius: 8px; padding: 9px 13px; margin: 4px 4px 0 0;
+    font: inherit; font-weight: 600; cursor: pointer; background: var(--brand); color: var(--brand-ink);
+    text-decoration: none; }
+  button.ghost { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+  button.warn { background: var(--warn); color: #fff; } button.bad { background: var(--bad); color: #fff; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .stat { background: var(--brand-soft); border-radius: 10px; padding: 8px 10px; }
+  .stat b { display: block; font-size: 20px; } .stat span { font-size: 12px; color: var(--muted); }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 10px; }
+  .bar i { display: block; height: 100%; background: var(--brand); }
+  ul.players { list-style: none; padding: 0; margin: 0; }
+  ul.players li { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.players li:last-child { border-bottom: 0; }
+  .tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .t-locked { background: var(--brand-soft); color: var(--brand); }
+  .t-in { background: var(--info-soft); color: var(--info); }
+  .t-maybe { background: var(--warn-soft); color: var(--warn); }
+  .t-wait { background: var(--line); color: var(--muted); }
+  .t-out { background: var(--bad-soft); color: var(--bad); }
+  .note { border-left: 4px solid var(--info); background: var(--info-soft); padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+  .note.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .note.good { border-color: var(--brand); background: var(--brand-soft); }
+  .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .teams ol { margin: 6px 0 0; padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; }
+  .log { font-size: 13px; color: var(--muted); max-height: 180px; overflow: auto; }
+  .log div { padding: 2px 0; }
+  .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+    padding: 10px 16px; border-radius: 10px; max-width: calc(100% - 32px); box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal { background: var(--card); border-radius: 14px; padding: 18px; width: 100%; max-width: 360px; }
+  .pay-logo { font-weight: 800; color: #c8102e; font-size: 18px; }
+  @media (max-width: 480px) { .row, .teams { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr 1fr; } .stat b { font-size: 17px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#">KoraFlow</a>
+  <nav><a href="#" id="nav-org">Organizer</a><a href="#venue" id="nav-venue">Venue</a><a href="#about" id="nav-about">About</a></nav>
+</header>
+<main id="app"></main>
+<div id="overlay"></div>
+
+<script>
+/* KoraFlow MVP. Single-file web app, data kept in this browser (localStorage).
+   Prototype only: payments are simulated, nothing is charged. */
+(function () {
+  'use strict';
+  var KEY = 'koraflow-mvp-v1';
+  var FORMATS = [
+    { n: 14, label: '7-a-side (14 players)' }, { n: 12, label: '6-a-side (12 players)' },
+    { n: 10, label: '5-a-side (10 players)' }, { n: 8, label: '4-a-side (8 players)' }
+  ];
+  var DEMO_NAMES = ['Ali', 'Hamad', 'Yousif', 'Mahdi', 'Ahmed', 'Sayed Hasan', 'Abbas', 'Jaffar',
+    'Mohammed', 'Hussain', 'Fadhel', 'Qassim', 'Isa', 'Salman', 'Redha', 'Mustafa', 'Kumail', 'Ammar'];
+
+  // ---------- storage ----------
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.games) return s; } catch (e) {}
+    return { games: [], commission: 0.04, trial: true };
+  }
+  var state = load();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function uid() { return Math.random().toString(36).slice(2, 8); }
+  function game(id) { return state.games.find(function (g) { return g.id === id; }); }
+
+  // ---------- helpers ----------
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function bhd(x) { return 'BHD ' + (Math.round(x * 1000) / 1000).toFixed(3); }
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    return d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+  function log(g, msg) { g.log.unshift({ t: new Date().toISOString(), msg: msg }); }
+  function toast(msg) {
+    var el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+    document.body.appendChild(el); setTimeout(function () { el.remove(); }, 3200);
+  }
+  function by(g, status) { return g.players.filter(function (p) { return p.status === status; }); }
+  function committed(g) { return g.players.filter(function (p) { return p.status === 'locked' || p.status === 'in'; }); }
+  function share(g) { return g.cost / g.needed; }                 // fair share at a full squad
+  function deadlinePassed(g) { return g.closed || new Date(g.deadline) <= new Date(); }
+
+  // ---------- core rules ----------
+  function setStatus(g, p, status) {
+    var full = committed(g).length >= g.needed;
+    if (status === 'in' && p.status !== 'in' && p.status !== 'locked' && full) {
+      p.status = 'wait'; p.waitSince = Date.now();
+      log(g, p.name + ' joined the waitlist (game is full).'); return 'wait';
+    }
+    if (status === 'maybe' && deadlinePassed(g)) { toast('The reply deadline has passed: only "I\'m in" or "Out".'); return; }
+    var was = p.status; p.status = status;
+    if (status === 'out' && (was === 'locked' || was === 'in')) dropOut(g, p, was);
+    else log(g, p.name + ({ in: ' is in.', maybe: ' said maybe.', out: ' is out.' })[status]);
+    return status;
+  }
+  function dropOut(g, p, was) {
+    var waiting = by(g, 'wait').sort(function (a, b) { return a.waitSince - b.waitSince; });
+    if (waiting.length) {
+      var r = waiting[0]; r.status = 'in';
+      log(g, p.name + ' dropped out. ' + r.name + ' was promoted from the waitlist automatically.');
+      if (was === 'locked') { p.refundOnReplace = true; log(g, p.name + '\'s payment will be refunded once ' + r.name + ' pays.'); }
+      toast(r.name + ' moved up from the waitlist.');
+    } else {
+      log(g, p.name + ' dropped out. No one on the waitlist' + (was === 'locked' ? '; their payment stays with the game until a replacement pays.' : '.'));
+      if (was === 'locked') p.refundOnReplace = true;
+    }
+  }
+  function pay(g, p) {
+    p.status = 'locked'; p.paid = share(g);
+    log(g, p.name + ' paid ' + bhd(p.paid) + ' and locked their spot.');
+    var owed = g.players.find(function (x) { return x.refundOnReplace; });
+    if (owed) { owed.refundOnReplace = false; owed.refunded = true; owed.paid = 0;
+      log(g, owed.name + ' was refunded because ' + p.name + ' took the spot.'); }
+    if (by(g, 'locked').length >= g.needed && !g.prepaidAt) {
+      g.prepaidAt = new Date().toISOString();
+      log(g, 'All ' + g.needed + ' spots are paid. Booking confirmed and prepaid to ' + g.venue + '.');
+      toast('Game fully prepaid: booking confirmed with the venue.');
+    }
+  }
+  function closeDeadline(g) {
+    g.closed = true;
+    by(g, 'maybe').forEach(function (p) { p.status = 'out'; log(g, p.name + ' did not decide before the deadline and was released.'); });
+    // unpaid "in" players keep their place but are flagged; waitlist fills empty places
+    var gap = g.needed - committed(g).length;
+    by(g, 'wait').slice(0, Math.max(gap, 0)).forEach(function (p) { p.status = 'in'; log(g, p.name + ' moved from the waitlist into an open spot.'); });
+    log(g, 'Reply deadline reached. ' + committed(g).length + ' of ' + g.needed + ' players are committed.');
+  }
+  function balance(g) {
+    var ps = by(g, 'locked').concat(by(g, 'in')).slice().sort(function (a, b) { return b.skill - a.skill; });
+    var A = [], B = [], sa = 0, sb = 0, half = Math.ceil(ps.length / 2);
+    ps.forEach(function (p) {
+      if ((sa <= sb && A.length < half) || B.length >= half) { A.push(p); sa += p.skill; } else { B.push(p); sb += p.skill; }
+    });
+    g.teams = { A: A.map(function (p) { return p.id; }), B: B.map(function (p) { return p.id; }), sa: sa, sb: sb };
+    log(g, 'Balanced teams made: Team A ' + sa + ' points, Team B ' + sb + ' points.');
+  }
+  function replanOptions(g) {
+    var c = committed(g).length;
+    return FORMATS.filter(function (f) { return f.n <= c && f.n < g.needed; })
+      .map(function (f) { return { n: f.n, label: f.label, per: g.cost / f.n }; });
+  }
+
+  // ---------- views ----------
+  var app = document.getElementById('app');
+  function nav(which) {
+    ['org', 'venue', 'about'].forEach(function (k) { document.getElementById('nav-' + k).className = k === which ? 'on' : ''; });
+  }
+
+  function viewHome() {
+    nav('org');
+    var soon = new Date(Date.now() + 2 * 864e5); soon.setHours(21, 0, 0, 0);
+    var dl = new Date(soon.getTime() - 5 * 3600e3);
+    var local = function (d) { return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+    var list = state.games.slice().reverse().map(function (g) {
+      return '<li><span><a href="#game/' + g.id + '"><b>' + esc(g.title) + '</b></a><br><span class="small muted">' +
+        esc(g.venue) + ' · ' + fmtTime(g.kickoff) + '</span></span><span class="tag ' +
+        (g.prepaidAt ? 't-locked">Prepaid' : 't-in">' + committed(g).length + '/' + g.needed) + '</span></li>';
+    }).join('');
+    app.innerHTML =
+      '<div class="card"><h1>Turn "maybe" into confirmed players</h1>' +
+      '<p class="muted">Create a game, drop the link in your WhatsApp group, and let players confirm and pay their share themselves.</p></div>' +
+      '<div class="card"><h2>Create a game</h2><form id="f">' +
+      '<label>Game name</label><input name="title" required value="Thursday 5-a-side">' +
+      '<div class="row"><div><label>Venue</label><input name="venue" required value="Isa Town pitch"></div>' +
+      '<div><label>Pitch cost for the slot (BHD)</label><input name="cost" type="number" step="0.5" min="1" required value="20"></div></div>' +
+      '<div class="row"><div><label>Kick-off</label><input name="kickoff" type="datetime-local" required value="' + local(soon) + '"></div>' +
+      '<div><label>Reply deadline (maybes are released)</label><input name="deadline" type="datetime-local" required value="' + local(dl) + '"></div></div>' +
+      '<div class="row"><div><label>Format</label><select name="needed">' +
+      FORMATS.map(function (f) { return '<option value="' + f.n + '"' + (f.n === 10 ? ' selected' : '') + '>' + f.label + '</option>'; }).join('') +
+      '</select></div><div><label>Your name (organizer)</label><input name="org" required value="Hasan"></div></div>' +
+      '<label><input type="checkbox" name="payLock" checked style="width:auto"> Players pay their share to lock a spot (switch off for a reliable group)</label>' +
+      '<button type="submit">Create game and get link</button></form></div>' +
+      (list ? '<div class="card"><h2>Your games</h2><ul class="players">' + list + '</ul></div>' : '');
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      var d = Object.fromEntries(new FormData(e.target));
+      if (new Date(d.deadline) >= new Date(d.kickoff)) { toast('The reply deadline must be before kick-off.'); return; }
+      var g = { id: uid(), title: d.title, venue: d.venue, cost: +d.cost, needed: +d.needed,
+        kickoff: new Date(d.kickoff).toISOString(), deadline: new Date(d.deadline).toISOString(),
+        payLock: !!d.payLock, players: [], log: [], created: new Date().toISOString() };
+      g.players.push({ id: uid(), name: d.org, status: 'in', skill: 3, organizer: true });
+      log(g, 'Game created by ' + d.org + '.');
+      state.games.push(g); save(); location.hash = '#game/' + g.id;
+    };
+  }
+
+  function viewGame(id) {
+    nav('org');
+    var g = game(id);
+    if (!g) { app.innerHTML = '<div class="card">Game not found on this device. <a href="#">Back</a></div>'; return; }
+    var c = committed(g).length, locked = by(g, 'locked').length, pct = Math.min(100, Math.round(c / g.needed * 100));
+    var me = g.players.find(function (p) { return p.id === g.me; }) || g.players[0];
+    var link = location.href.split('#')[0] + '#game/' + g.id;
+    var wa = 'https://wa.me/?text=' + encodeURIComponent('⚽ ' + g.title + ' at ' + g.venue + ', ' + fmtTime(g.kickoff) +
+      '. ' + g.needed + ' players, ' + bhd(share(g)) + ' each. Tap to confirm and lock your spot before ' + fmtTime(g.deadline) + ': ' + link);
+    var tag = { locked: '<span class="tag t-locked">Paid · locked</span>', in: '<span class="tag t-in">' + (g.payLock === false ? 'In' : 'In · not paid') + '</span>',
+      maybe: '<span class="tag t-maybe">Maybe</span>', wait: '<span class="tag t-wait">Waitlist</span>', out: '<span class="tag t-out">Out</span>' };
+    var order = { locked: 0, in: 1, maybe: 2, wait: 3, out: 4 };
+    var rows = g.players.slice().sort(function (a, b) { return order[a.status] - order[b.status]; }).map(function (p) {
+      return '<li><span>' + esc(p.name) + (p.organizer ? ' <span class="small muted">(organizer)</span>' : '') +
+        '<br><span class="small muted">Skill ' + '★'.repeat(p.skill) + '☆'.repeat(5 - p.skill) +
+        (p.refunded ? ' · refunded' : '') + (p.refundOnReplace ? ' · refund when replaced' : '') + '</span></span>' + tag[p.status] + '</li>';
+    }).join('');
+
+    var notes = '';
+    if (g.prepaidAt) notes += '<div class="note good"><b>Booking confirmed.</b> Every spot is paid, so the pitch is prepaid and the venue has been notified.</div>';
+    else if (deadlinePassed(g) && c < g.needed) notes += '<div class="note warn"><b>Short by ' + (g.needed - c) + ' player(s).</b> Use Re-plan below.</div>';
+    var unpaid = by(g, 'in').length;
+    if (unpaid && !g.prepaidAt && g.payLock !== false) notes += '<div class="note">' + unpaid + ' player(s) said "I\'m in" but have not paid yet. Their spot is not locked.</div>';
+
+    var opts = replanOptions(g);
+    var replan = (deadlinePassed(g) && c < g.needed && !g.prepaidAt) ?
+      '<div class="card"><h2>Re-plan</h2><p class="small muted">Not enough players for ' + g.needed + '. Options with the ' + c + ' committed players:</p>' +
+      (opts.length ? opts.map(function (o) { return '<button class="ghost" data-replan="' + o.n + '">Switch to ' + o.label + ' · ' + bhd(o.per) + ' each</button>'; }).join('') : '<p>Too few players for a smaller format.</p>') +
+      '<button class="bad" id="cancel">Cancel game and refund everyone</button></div>' : '';
+
+    var teams = '';
+    if (g.teams) {
+      var nm = function (ids) { return ids.map(function (i) { var p = g.players.find(function (x) { return x.id === i; }); return p ? '<li>' + esc(p.name) + ' <span class="muted small">' + p.skill + '</span></li>' : ''; }).join(''); };
+      teams = '<div class="teams"><div><b>Team A</b> <span class="muted small">(' + g.teams.sa + ' pts)</span><ol>' + nm(g.teams.A) + '</ol></div>' +
+        '<div><b>Team B</b> <span class="muted small">(' + g.teams.sb + ' pts)</span><ol>' + nm(g.teams.B) + '</ol></div></div>';
+    }
+
+    app.innerHTML =
+      '<div class="card"><a href="#" class="small">← All games</a><h1>' + esc(g.title) + (g.cancelled ? ' (cancelled)' : '') + '</h1>' +
+      '<div class="muted">' + esc(g.venue) + ' · ' + fmtTime(g.kickoff) + ' · pitch ' + bhd(g.cost) + '</div>' +
+      '<div class="small muted">Reply deadline: ' + fmtTime(g.deadline) + (deadlinePassed(g) ? ' (passed)' : '') + '</div>' +
+      '<div class="stats"><div class="stat"><b>' + c + '/' + g.needed + '</b><span>players committed</span></div>' +
+      '<div class="stat"><b>' + locked + '</b><span>spots paid and locked</span></div>' +
+      '<div class="stat"><b>' + bhd(share(g)).replace('BHD ', '') + '</b><span>BHD share each (fixed)</span></div></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' + notes +
+      '<a class="btn" target="_blank" rel="noopener" href="' + wa + '">Share link to WhatsApp</a>' +
+      '<button class="ghost" id="copy">Copy link</button></div>' +
+
+      '<div class="card"><h2>Player view</h2><p class="small muted">In the real product each player opens the link on their own phone. In this prototype, pick who you are:</p>' +
+      '<div class="row"><div><select id="who">' + g.players.map(function (p) { return '<option value="' + p.id + '"' + (p.id === me.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') +
+      '</select></div><div><form id="join" style="display:flex;gap:6px"><input name="n" placeholder="New player name"><button>Join</button></form></div></div>' +
+      '<p>You are <b>' + esc(me.name) + '</b>: ' + tag[me.status] + '</p>' +
+      '<button data-act="in"' + (me.status === 'locked' ? ' disabled' : '') + '>I\'m in</button>' +
+      '<button class="ghost" data-act="maybe"' + (deadlinePassed(g) || me.status === 'locked' ? ' disabled' : '') + '>Maybe</button>' +
+      (g.payLock === false ? '' : '<button data-act="pay"' + (me.status !== 'in' ? ' disabled' : '') + '>Pay ' + bhd(share(g)) + ' to lock my spot</button>') +
+      '<button class="bad" data-act="out"' + (me.status === 'out' ? ' disabled' : '') + '>Drop out</button>' +
+      '<label>My skill level (used only for balanced teams)</label><select id="skill">' +
+      [1, 2, 3, 4, 5].map(function (s) { return '<option' + (s === me.skill ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>' +
+
+      '<div class="card"><h2>Players</h2><ul class="players">' + (rows || '<li class="muted">No players yet.</li>') + '</ul></div>' +
+      replan +
+      '<div class="card"><h2>Teams</h2>' + (teams || '<p class="muted small">Make teams once players are committed.</p>') +
+      '<button class="ghost" id="teams"' + (c < 2 ? ' disabled' : '') + '>Make balanced teams</button></div>' +
+
+      '<div class="card"><h2>Test controls</h2><p class="small muted">For user testing only: fill the game with demo friends or skip to the deadline.</p>' +
+      '<button class="ghost" id="demo">Add 6 demo friends</button>' +
+      '<button class="ghost" id="demopay">Demo friends pay</button>' +
+      '<button class="warn" id="close"' + (g.closed ? ' disabled' : '') + '>Jump to reply deadline</button>' +
+      '<button class="ghost" id="del">Delete game</button></div>' +
+      '<div class="card"><h2>Activity</h2><div class="log">' + g.log.map(function (l) {
+        return '<div>' + new Date(l.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + ' · ' + esc(l.msg) + '</div>'; }).join('') + '</div></div>';
+
+    function redraw() { save(); viewGame(id); }
+    document.getElementById('who').onchange = function (e) { g.me = e.target.value; redraw(); };
+    document.getElementById('skill').onchange = function (e) { me.skill = +e.target.value; redraw(); };
+    document.getElementById('join').onsubmit = function (e) {
+      e.preventDefault(); var n = e.target.n.value.trim(); if (!n) return;
+      var p = { id: uid(), name: n, status: 'maybe', skill: 3 }; g.players.push(p); g.me = p.id;
+      log(g, n + ' opened the link.'); redraw();
+    };
+    app.querySelectorAll('[data-act]').forEach(function (b) {
+      b.onclick = function () {
+        var a = b.getAttribute('data-act');
+        if (a === 'pay') { payModal(g, me, redraw); return; }
+        var r = setStatus(g, me, a); if (r === 'wait') toast('The game is full. You are on the waitlist.'); redraw();
+      };
+    });
+    app.querySelectorAll('[data-replan]').forEach(function (b) {
+      b.onclick = function () {
+        var n = +b.getAttribute('data-replan'); var old = g.needed; g.needed = n; g.teams = null;
+        by(g, 'locked').forEach(function (p) { var diff = share(g) - p.paid; p.paid = share(g);
+          log(g, p.name + ' tops up ' + bhd(diff) + ' for the new cost per head.'); });
+        log(g, 'Re-planned from ' + old + ' to ' + n + ' players. New share: ' + bhd(share(g)) + '.');
+        if (by(g, 'locked').length >= g.needed && !g.prepaidAt) { g.prepaidAt = new Date().toISOString(); log(g, 'Booking confirmed and prepaid.'); }
+        redraw();
+      };
+    });
+    var cancel = document.getElementById('cancel');
+    if (cancel) cancel.onclick = function () { g.cancelled = true; by(g, 'locked').forEach(function (p) { p.refunded = true; p.paid = 0; p.status = 'out'; });
+      log(g, 'Game cancelled. All payments refunded.'); redraw(); };
+    document.getElementById('teams').onclick = function () { balance(g); redraw(); };
+    document.getElementById('copy').onclick = function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { toast('Link copied.'); }, function () { toast(link); });
+    };
+    document.getElementById('demo').onclick = function () {
+      var used = g.players.map(function (p) { return p.name; });
+      DEMO_NAMES.filter(function (n) { return used.indexOf(n) < 0; }).slice(0, 6).forEach(function (n, i) {
+        var p = { id: uid(), name: n, status: 'maybe', skill: 1 + Math.floor(Math.random() * 5), demo: true };
+        g.players.push(p); setStatus(g, p, i % 3 === 2 ? 'maybe' : 'in');
+      }); redraw();
+    };
+    document.getElementById('demopay').onclick = function () {
+      g.players.filter(function (p) { return p.demo && p.status === 'in'; }).forEach(function (p) { pay(g, p); }); redraw();
+    };
+    document.getElementById('close').onclick = function () { closeDeadline(g); redraw(); };
+    document.getElementById('del').onclick = function () { state.games = state.games.filter(function (x) { return x.id !== g.id; }); save(); location.hash = '#'; };
+  }
+
+  function payModal(g, p, done) {
+    var o = document.getElementById('overlay');
+    o.innerHTML = '<div class="modal-bg"><div class="modal"><div class="pay-logo">BenefitPay</div>' +
+      '<p class="small muted">Prototype: no money is charged.</p>' +
+      '<p>Pay <b>' + bhd(share(g)) + '</b> to <b>KoraFlow · ' + esc(g.title) + '</b></p>' +
+      '<p class="small muted">Your share at a full squad of ' + g.needed + '. If the game is cancelled, or someone takes your spot after you drop out, you are refunded.</p>' +
+      '<button id="ok">Confirm payment</button><button class="ghost" id="no">Cancel</button></div></div>';
+    document.getElementById('no').onclick = function () { o.innerHTML = ''; };
+    document.getElementById('ok').onclick = function () { o.innerHTML = ''; pay(g, p); toast('Paid. Your spot is locked.'); done(); };
+  }
+
+  function viewVenue() {
+    nav('venue');
+    var rate = state.commission, games = state.games.filter(function (g) { return !g.cancelled; });
+    var pre = games.filter(function (g) { return g.prepaidAt; });
+    var value = pre.reduce(function (s, g) { return s + g.cost; }, 0);
+    var saved = games.reduce(function (s, g) { return s + g.log.filter(function (l) { return /promoted|moved from the waitlist/.test(l.msg); }).length; }, 0);
+    var rows = games.map(function (g) {
+      return '<tr><td>' + esc(g.title) + '<br><span class="small muted">' + fmtTime(g.kickoff) + '</span></td><td>' +
+        (g.prepaidAt ? '<span class="tag t-locked">Prepaid</span>' : '<span class="tag t-in">' + by(g, 'locked').length + '/' + g.needed + ' paid</span>') +
+        '</td><td class="num">' + bhd(g.cost) + '</td><td class="num">' + (g.prepaidAt ? bhd(state.trial ? 0 : g.cost * rate) : '–') + '</td></tr>';
+    }).join('');
+    app.innerHTML =
+      '<div class="card"><h1>Venue view</h1><p class="muted">What a pitch owner sees: bookings that KoraFlow brought, already paid before the game.</p>' +
+      '<div class="stats"><div class="stat"><b>' + pre.length + '</b><span>prepaid bookings</span></div>' +
+      '<div class="stat"><b>' + value.toFixed(0) + '</b><span>BHD collected before kick-off</span></div>' +
+      '<div class="stat"><b>' + saved + '</b><span>drop-outs refilled from the waitlist</span></div></div></div>' +
+      '<div class="card"><h2>Bookings from KoraFlow</h2><table><tr><th>Game</th><th>Status</th><th class="num">Slot</th><th class="num">Commission</th></tr>' +
+      (rows || '<tr><td colspan="4" class="muted">No bookings yet.</td></tr>') + '</table></div>' +
+      '<div class="card"><h2>Terms</h2><label>Commission on new, prepaid bookings only</label><select id="rate">' +
+      [0.03, 0.04, 0.05].map(function (r) { return '<option value="' + r + '"' + (r === rate ? ' selected' : '') + '>' + (r * 100) + '%</option>'; }).join('') +
+      '</select><label><input type="checkbox" id="trial" style="width:auto"' + (state.trial ? ' checked' : '') + '> Free trial period (no commission)</label>' +
+      '<p class="small muted">Commission is never charged on the venue\'s existing regulars, as both venues asked in our interviews.</p></div>';
+    document.getElementById('rate').onchange = function (e) { state.commission = +e.target.value; save(); viewVenue(); };
+    document.getElementById('trial').onchange = function (e) { state.trial = e.target.checked; save(); viewVenue(); };
+  }
+
+  function viewAbout() {
+    nav('about');
+    app.innerHTML = '<div class="card"><h1>About this prototype</h1>' +
+      '<p>KoraFlow is an IT7012 Entrepreneurship student project (Bahrain Polytechnic). This MVP tests one assumption: <b>organizers and players will confirm and prepay through a shared link instead of a WhatsApp list.</b></p>' +
+      '<ul><li>"I\'m in" / "Maybe" with a reply deadline: maybes are released at the deadline.</li>' +
+      '<li>Pay to lock: only paid players have a guaranteed spot.</li>' +
+      '<li>One fixed share per player, recalculated only if the game is re-planned.</li>' +
+      '<li>Waitlist: a drop-out is replaced automatically, and refunded once the replacement pays.</li>' +
+      '<li>Balanced teams from self-rated skill.</li>' +
+      '<li>Re-plan to a smaller format, or cancel and refund.</li>' +
+      '<li>Venue view: prepaid bookings and commission.</li></ul>' +
+      '<p class="small muted">Limits: data stays in this browser, so in a test each player takes a turn on the same phone. Payments are simulated (manual "Wizard of Oz" step); nothing is charged.</p>' +
+      '<button class="bad" id="reset">Reset all prototype data</button></div>';
+    document.getElementById('reset').onclick = function () { state = { games: [], commission: 0.04, trial: true }; save(); toast('Data reset.'); };
+  }
+
+  function route() {
+    var h = location.hash.slice(1);
+    if (h.indexOf('game/') === 0) viewGame(h.slice(5));
+    else if (h === 'venue') viewVenue();
+    else if (h === 'about') viewAbout();
+    else viewHome();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
