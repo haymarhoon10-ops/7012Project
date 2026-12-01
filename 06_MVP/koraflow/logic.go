@@ -80,7 +80,8 @@ type Player struct {
 	Device      string
 	Name        string
 	Status      string
-	Skill       int
+	Skill       int // self-rated
+	OrgSkill    int // set by the organizer; 0 = not verified
 	PaidFils    int64
 	Claimed     bool
 	RefundState string
@@ -541,33 +542,87 @@ func (g *Game) Cancel(now time.Time) error {
 }
 
 // MakeTeams splits the committed players into two teams of equal size with skill totals as close as possible.
+// Level is the level used for teams: the organizer's rating if set, otherwise the player's own.
+func (p *Player) Level() int {
+	if p.OrgSkill > 0 {
+		return p.OrgSkill
+	}
+	return p.Skill
+}
+
+// Verified means the level comes from the organizer (or is the organizer's own).
+func (p *Player) Verified() bool { return p.OrgSkill > 0 || p.Organizer }
+
+// SetLevel lets the organizer set a player's real level. 0 goes back to the player's own rating.
+func (g *Game) SetLevel(p *Player, lvl int, now time.Time) error {
+	if lvl < 0 || lvl > 5 {
+		return UserErr("Pick a level from 1 to 5.")
+	}
+	p.OrgSkill = lvl
+	g.Teams = nil
+	if lvl == 0 {
+		g.logf(now, "Organizer cleared %s's level, so teams use their own rating again.", p.Name)
+	} else {
+		g.logf(now, "Organizer set %s's level for teams.", p.Name)
+	}
+	return nil
+}
+
+// MakeTeams splits the committed players into two teams of equal size with level totals as close as possible.
+// Unverified (self-rated) players are spread evenly, so one player who overrated themselves can't stack a side.
 func (g *Game) MakeTeams(rng *rand.Rand, now time.Time) error {
 	ps := g.Committed()
 	if len(ps) < 2 {
 		return UserErr("You need at least 2 players who are in to make teams.")
 	}
 	rng.Shuffle(len(ps), func(i, j int) { ps[i], ps[j] = ps[j], ps[i] })
-	sort.SliceStable(ps, func(i, j int) bool { return ps[i].Skill > ps[j].Skill })
-	half := (len(ps) + 1) / 2
-	t := &Teams{}
+	sort.SliceStable(ps, func(i, j int) bool { return ps[i].Level() > ps[j].Level() })
+	sizeA := (len(ps) + 1) / 2
+	sizeB := len(ps) - sizeA
+	var unv int
 	for _, p := range ps {
-		if (t.SA <= t.SB && len(t.A) < half) || len(t.B) >= len(ps)-half {
-			t.A = append(t.A, p.ID)
-			t.SA += p.Skill
-		} else {
-			t.B = append(t.B, p.ID)
-			t.SB += p.Skill
+		if !p.Verified() {
+			unv++
 		}
 	}
-	// Improve with pairwise swaps (keeps sizes equal).
+	t := &Teams{}
+	ua, ub := 0, 0
+	for _, p := range ps {
+		toA := (t.SA <= t.SB && len(t.A) < sizeA) || len(t.B) >= sizeB
+		if !p.Verified() {
+			// Keep the unverified counts within one of each other.
+			if toA && ua > ub && len(t.B) < sizeB {
+				toA = false
+			} else if !toA && ub > ua && len(t.A) < sizeA {
+				toA = true
+			}
+		}
+		if toA {
+			t.A = append(t.A, p.ID)
+			t.SA += p.Level()
+			if !p.Verified() {
+				ua++
+			}
+		} else {
+			t.B = append(t.B, p.ID)
+			t.SB += p.Level()
+			if !p.Verified() {
+				ub++
+			}
+		}
+	}
+	// Improve with pairwise swaps of players with the same verified status (keeps sizes and the spread).
 	pl := func(id int64) *Player { return g.Player(id) }
 	for improved := true; improved; {
 		improved = false
 		for i := range t.A {
 			for j := range t.B {
-				a, b := pl(t.A[i]).Skill, pl(t.B[j]).Skill
-				nd := abs((t.SA - a + b) - (t.SB - b + a))
-				if nd < abs(t.SA-t.SB) {
+				pa, pb := pl(t.A[i]), pl(t.B[j])
+				if pa.Verified() != pb.Verified() {
+					continue
+				}
+				a, b := pa.Level(), pb.Level()
+				if abs((t.SA-a+b)-(t.SB-b+a)) < abs(t.SA-t.SB) {
 					t.A[i], t.B[j] = t.B[j], t.A[i]
 					t.SA, t.SB = t.SA-a+b, t.SB-b+a
 					improved = true

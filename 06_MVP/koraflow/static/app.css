@@ -197,7 +197,7 @@ details.menu > summary { list-style: none; cursor: pointer; width: 38px; height:
 details.menu > summary::-webkit-details-marker { display: none; }
 details.menu[open] > summary { background: rgba(255,255,255,.08); }
 details.menu .pop { position: absolute; right: 0; top: 44px; z-index: 5; background: #15241c; border: 1px solid rgba(255,255,255,.12);
-  border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.6); padding: 6px; min-width: 220px; display: grid; gap: 2px; }
+  border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.6); padding: 6px; min-width: 250px; display: grid; gap: 2px; }
 details.menu .pop button { width: 100%; justify-content: flex-start; background: transparent; color: var(--ink); min-height: 44px; font-weight: 650; box-shadow: none; border-radius: 11px; }
 details.menu .pop button:hover { background: rgba(255,255,255,.07); }
 details.menu .pop button.danger { color: var(--bad); }
@@ -268,3 +268,11 @@ th { color: var(--muted); font-weight: 700; font-size: 12px; text-transform: upp
 @media (min-width: 600px) { .hero-band.photo { padding-top: 40px; min-height: 360px; justify-content: center;
   background: linear-gradient(90deg, rgba(6,13,9,.95) 0%, rgba(6,13,9,.7) 50%, rgba(6,13,9,.1) 100%), url(/static/hero.jpg) center / cover no-repeat; } }
 .illus { display: block; width: 100%; height: auto; max-height: 220px; object-fit: cover; border-radius: 16px; margin: 0 0 16px; }
+details.menu .pop form { display: grid; gap: 2px; }
+.lvlform { padding: 8px 8px 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.lvlhead { font-size: 13px; font-weight: 750; margin-bottom: 8px; }
+.lvlrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+details.menu .pop .lvlrow button.lvl { min-height: 38px; padding: 0; justify-content: center; background: rgba(255,255,255,.07); border-radius: 10px; font-weight: 800; }
+details.menu .pop .lvlrow button.lvl.on { background: var(--lime); color: var(--lime-ink); }
+details.menu .pop button.reset { min-height: 32px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.dots.ver { color: var(--lime); text-shadow: 0 0 8px rgba(196,245,64,.5); }

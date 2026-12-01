@@ -91,6 +91,7 @@
     </select>
     <noscript><button class="sm soft">Save</button></noscript>
   </form>
+  {{if $me.OrgSkill}}<p class="hint">{{$g.Organizer}} set your level for teams.</p>{{end}}
 
   {{else if $g.Cancelled}}
   <h2>This game was cancelled</h2>
@@ -215,18 +216,28 @@
       <div class="av {{.TagClass}}">{{initial .P.Name}}</div>
       <div class="grow">
         <div class="pname" dir="auto">{{.P.Name}}{{if .IsMe}}<span class="you">YOU</span>{{end}}</div>
-        <div class="sub"><span class="dots" title="Level {{.P.Skill}}">{{stars .P.Skill}}</span>{{with .Note}} · {{.}}{{end}}</div>
+        <div class="sub"><span class="dots{{if .P.OrgSkill}} ver{{end}}" title="Level {{.P.Level}}">{{stars .P.Level}}</span>{{with .Note}} · {{.}}{{end}}</div>
       </div>
       <span class="tag {{.TagClass}}">{{.Tag}}</span>
-      {{if and $.Admin (or .CanConfirm .CanUndo .CanRefund .CanRemove)}}
+      {{if and $.Admin (or .CanConfirm .CanUndo .CanRefund .CanRemove .CanLevel)}}
       <details class="menu"><summary aria-label="Actions for {{.P.Name}}">⋯</summary>
-        <form method="post" action="/g/{{$g.ID}}/org" class="pop">
-          <input type="hidden" name="pid" value="{{.P.ID}}">
-          {{if .CanConfirm}}<button name="action" value="confirm">✅ Mark paid ({{.Due}})</button>{{end}}
-          {{if .CanRefund}}<button name="action" value="refunded">↩️ Mark refunded ({{bhd .P.RefundFils}})</button>{{end}}
-          {{if .CanUndo}}<button name="action" value="undo" data-confirm="Remove {{.P.Name}}'s recorded payment?">Undo payment</button>{{end}}
-          {{if .CanRemove}}<button name="action" value="remove" class="danger" data-confirm="Remove {{.P.Name}} from the game?">Remove from game</button>{{end}}
-        </form>
+        <div class="pop">
+          {{if .CanLevel}}
+          <form method="post" action="/g/{{$g.ID}}/org" class="lvlform">
+            <input type="hidden" name="pid" value="{{.P.ID}}"><input type="hidden" name="action" value="level">
+            <div class="lvlhead">Real level <span class="tiny muted">· they said {{.P.Skill}}</span></div>
+            <div class="lvlrow">{{$cur := .P.OrgSkill}}{{range $.Skills}}<button name="lvl" value="{{.}}" class="lvl{{if eq . $cur}} on{{end}}">{{.}}</button>{{end}}</div>
+            {{if .P.OrgSkill}}<button name="lvl" value="0" class="reset">Use their own rating</button>{{end}}
+          </form>
+          {{end}}
+          <form method="post" action="/g/{{$g.ID}}/org" class="stack0">
+            <input type="hidden" name="pid" value="{{.P.ID}}">
+            {{if .CanConfirm}}<button name="action" value="confirm">✅ Mark paid ({{.Due}})</button>{{end}}
+            {{if .CanRefund}}<button name="action" value="refunded">↩️ Mark refunded ({{bhd .P.RefundFils}})</button>{{end}}
+            {{if .CanUndo}}<button name="action" value="undo" data-confirm="Remove {{.P.Name}}'s recorded payment?">Undo payment</button>{{end}}
+            {{if .CanRemove}}<button name="action" value="remove" class="danger" data-confirm="Remove {{.P.Name}} from the game?">Remove from game</button>{{end}}
+          </form>
+        </div>
       </details>
       {{end}}
     </li>
@@ -244,7 +255,7 @@
     <div class="team a"><h3>Team A</h3><ol>{{range .TeamA}}<li dir="auto">{{.P.Name}}</li>{{end}}</ol></div>
     <div class="team"><h3>Team B</h3><ol>{{range .TeamB}}<li dir="auto">{{.P.Name}}</li>{{end}}</ol></div>
   </div>
-  {{else}}<p class="muted small">{{if .Admin}}Make two teams with level totals as close as possible.{{else}}{{$g.Organizer}} will post balanced teams here.{{end}}</p>{{end}}
+  {{else}}<p class="muted small">{{if .Admin}}Make two teams with level totals as close as possible. Players whose level you haven't verified are split evenly between the teams.{{else}}{{$g.Organizer}} will post balanced teams here.{{end}}</p>{{end}}
   <div class="btns" style="margin-top:12px">
     {{if .Admin}}<form method="post" action="/g/{{$g.ID}}/org" style="display:contents"><button class="{{if $g.Teams}}soft{{else}}ghost{{end}}" name="action" value="teams">{{if $g.Teams}}Reshuffle{{else}}Make balanced teams{{end}}</button></form>{{end}}
     {{if $g.Teams}}<a class="btn wa" href="{{.WATeams}}" target="_blank" rel="noopener">{{template "wa-icon"}}Share teams</a>{{end}}

@@ -251,3 +251,28 @@ func readAll(r *http.Response) string {
 		}
 	}
 }
+
+func TestTeamsSpreadUnverified(t *testing.T) {
+	for seed := uint64(0); seed < 20; seed++ {
+		g := newTestGame(10)
+		for i := 0; i < 10; i++ {
+			p := join(t, g, string(rune('A'+i)), StIn)
+			p.Skill = 5 // everyone claims 5
+			if i < 6 {
+				g.SetLevel(p, 1+i%3, t0) // 6 verified players at their real level
+			}
+		}
+		if err := g.MakeTeams(rand.New(rand.NewPCG(seed, 9)), t0); err != nil {
+			t.Fatal(err)
+		}
+		ua := 0
+		for _, id := range g.Teams.A {
+			if !g.Player(id).Verified() {
+				ua++
+			}
+		}
+		if ua != 2 || len(g.Teams.A) != 5 {
+			t.Fatalf("seed %d: team A has %d unverified (want 2): %+v", seed, ua, g.Teams)
+		}
+	}
+}

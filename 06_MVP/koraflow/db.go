@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/url"
+	"strings"
 	"time"
 
 	_ "modernc.org/sqlite"
@@ -78,6 +79,11 @@ func openDB(path string) (*sql.DB, error) {
 	if _, err := db.Exec(schema); err != nil {
 		return nil, err
 	}
+	// Migrations for databases made by earlier versions.
+	if _, err := db.Exec(`ALTER TABLE players ADD COLUMN org_skill INTEGER NOT NULL DEFAULT 0`); err != nil &&
+		!strings.Contains(err.Error(), "duplicate column") {
+		return nil, err
+	}
 	return db, nil
 }
 
@@ -141,7 +147,7 @@ func loadGame(db *sql.DB, id string) (*Game, error) {
 	if err != nil {
 		return nil, err
 	}
-	rows, err := db.Query(`SELECT id, device, name, status, skill, paid_fils, claimed, refund_state, refund_fils,
+	rows, err := db.Query(`SELECT id, device, name, status, skill, org_skill, paid_fils, claimed, refund_state, refund_fils,
 		organizer, demo, wait_since, joined_at FROM players WHERE game_id = ? ORDER BY id`, id)
 	if err != nil {
 		return nil, err
@@ -151,7 +157,7 @@ func loadGame(db *sql.DB, id string) (*Game, error) {
 		p := &Player{}
 		var claimed, org, demo int
 		var ws, ja int64
-		if err := rows.Scan(&p.ID, &p.Device, &p.Name, &p.Status, &p.Skill, &p.PaidFils, &claimed, &p.RefundState,
+		if err := rows.Scan(&p.ID, &p.Device, &p.Name, &p.Status, &p.Skill, &p.OrgSkill, &p.PaidFils, &claimed, &p.RefundState,
 			&p.RefundFils, &org, &demo, &ws, &ja); err != nil {
 			return nil, err
 		}
@@ -244,9 +250,9 @@ func savePlayersAndEvents(tx *sql.Tx, g *Game) error {
 			p.ID, _ = res.LastInsertId()
 			continue
 		}
-		_, err := tx.Exec(`UPDATE players SET device=?, name=?, status=?, skill=?, paid_fils=?, claimed=?, refund_state=?,
+		_, err := tx.Exec(`UPDATE players SET device=?, name=?, status=?, skill=?, org_skill=?, paid_fils=?, claimed=?, refund_state=?,
 			refund_fils=?, wait_since=? WHERE id=? AND game_id=?`,
-			p.Device, p.Name, p.Status, p.Skill, p.PaidFils, b2i(p.Claimed), p.RefundState, p.RefundFils, unix(p.WaitSince), p.ID, g.ID)
+			p.Device, p.Name, p.Status, p.Skill, p.OrgSkill, p.PaidFils, b2i(p.Claimed), p.RefundState, p.RefundFils, unix(p.WaitSince), p.ID, g.ID)
 		if err != nil {
 			return err
 		}

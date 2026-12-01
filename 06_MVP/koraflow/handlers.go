@@ -233,6 +233,7 @@ type PlayerRow struct {
 	Due                            string
 	CanConfirm, CanUndo, CanRefund bool
 	CanRemove, Stars               bool
+	CanLevel                       bool
 }
 
 type Group struct {
@@ -481,6 +482,13 @@ func (a *App) row(g *Game, p *Player, v *GameView, waitPos int) PlayerRow {
 	case RefundDone:
 		notes = append(notes, "refunded")
 	}
+	if v.Admin && !p.Organizer {
+		if p.OrgSkill > 0 {
+			notes = append(notes, "✓ verified level")
+		} else {
+			notes = append(notes, "self-rated")
+		}
+	}
 	if p.Device == "" && !p.Demo && !p.Organizer {
 		notes = append(notes, "added by organizer")
 	}
@@ -490,6 +498,7 @@ func (a *App) row(g *Game, p *Player, v *GameView, waitPos int) PlayerRow {
 		row.CanUndo = p.PaidFils > 0
 		row.CanRefund = p.RefundState == RefundOwed || p.RefundState == RefundPending
 		row.CanRemove = p.Status != StOut && !p.Organizer
+		row.CanLevel = p.Status != StOut && !p.Organizer
 	}
 	return row
 }
@@ -669,6 +678,18 @@ func (a *App) org(w http.ResponseWriter, r *http.Request) {
 				g.logf(now, "Organizer removed %s.", p.Name)
 			}
 			return p.Name + " removed.", nil
+		case "level":
+			if _, err := needP(); err != nil {
+				return "", err
+			}
+			lvl, _ := strconv.Atoi(r.FormValue("lvl"))
+			if err := g.SetLevel(p, lvl, now); err != nil {
+				return "", err
+			}
+			if lvl == 0 {
+				return p.Name + " is back to their own rating.", nil
+			}
+			return fmt.Sprintf("%s's level set to %d. Teams will use it.", p.Name, lvl), nil
 		case "add":
 			skill, _ := strconv.Atoi(r.FormValue("skill"))
 			np, res, err := g.Join(r.FormValue("name"), "", skill, StIn, now)
