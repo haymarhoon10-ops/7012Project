@@ -442,7 +442,10 @@ func (a *App) buildView(r *http.Request, g *Game) *GameView {
 	return v
 }
 
-func waLink(text string) string { return "https://wa.me/?text=" + url.QueryEscape(text) }
+// waLink builds a WhatsApp share link. Spaces are %20, because WhatsApp shows "+" literally.
+func waLink(text string) string {
+	return "https://wa.me/?text=" + strings.ReplaceAll(url.QueryEscape(text), "+", "%20")
+}
 
 func (a *App) row(g *Game, p *Player, v *GameView, waitPos int) PlayerRow {
 	row := PlayerRow{P: p, IsMe: p == v.Me}

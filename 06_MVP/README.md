@@ -1,7 +1,7 @@
 # KoraFlow MVP
 
 **The MVP is a working web app in Go:** `koraflow/`. Every tester opens the game link on their own phone.
-Live link: add the Railway address here once it is generated.
+**Live link:** https://7012project-production.up.railway.app
 
 ## What it does
 - Organizer creates a game (venue, pitch price, kick-off, reply deadline, format) and shares it to WhatsApp, with a preview card.
