@@ -103,7 +103,7 @@ Team (all Bachelor of Programming, Year 4): Hasan Marhoon (leader, 202303596), S
 
 | Item | Status |
 |---|---|
-Last updated 5 Nov 2026.
+Last updated 1 Dec 2026.
 
 | Item | Status |
 |---|---|
@@ -111,5 +111,8 @@ Last updated 5 Nov 2026.
 | Sayed Ali: individual document | Done: 16Personalities result (ENFJ-A), screenshots and top three learnings added; ideas FixFair, Sufra, LocalSite; puts forward FixFair and Sufra (now matches the matrix) |
 | Hussain Ali Kadhem: individual document | Done: ISFP-A with 5 percentages and screenshots; ideas AdaptFit AI, Clinch, Calisthenics App; chosen idea Clinch (expanded in Part 4); puts forward Clinch and AdaptFit AI |
 | Stage 2: idea evaluation | Done and signed by the team on 5 Nov 2026 (`02_Idea_Evaluation/Idea_Evaluation_Matrix.xlsx`); re-score after validation |
-| Stage 3: market validation | Interview guide, survey script, competitor analysis, Milestone 3 pack and validation report (target customer, problem statements, initial personas, method) done; real survey responses and interviews outstanding, then fill in the report results (Sections 7 to 12) |
-| Stages 4–7 | Not started |
+| Stage 3: market validation | Done: 30 valid survey responses, 2 venue interviews (23 Nov), 2 organizer interviews (25 and 29 Nov) with anonymised call logs; report complete, decision Refine |
+| Stage 4: Business Model Canvas | Draft done (`04_BMC/`): canvas + workbook; team to confirm the side-business path and add peer feedback |
+| Stage 5: financial plan | Draft done (`05_Financials/`): template Inputs filled, Assumptions and 3-Year P&L sheets, written plan; team to check assumptions |
+| Stage 6: MVP | Web app built (`06_MVP/app/`), test plan and record sheets ready; 5 real user tests outstanding |
+| Stage 7 and submission | Not started: business plan .docx, pitch .pptx, contribution declarations |

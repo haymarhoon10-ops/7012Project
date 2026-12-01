@@ -124,10 +124,17 @@ Not submitted: `_Working/`, `00_Course_Materials/` (the brief and blank template
 02_Idea_Evaluation/       Idea_Evaluation_Matrix.xlsx
 03_Market_Validation/     KoraFlow_Market_Validation_Report.pdf, KoraFlow_Competitor_Analysis.pdf,
                           KoraFlow_Interview_Guide.pdf, KoraFlow_Milestone3_Pack.pdf,
-                          Evidence/ (survey export, form summary charts, interview record sheets)
-04_BMC/ … 07_Contribution_Declarations/   empty, ready for the next milestones
+                          Evidence/ (survey export, form summary charts, organizer interview record sheets,
+                          call logs with names and numbers hidden)
+04_BMC/                   KoraFlow_Business_Model_Canvas.pdf (+ .png), KoraFlow_BMC_Workbook.pdf
+05_Financials/            KoraFlow_Financial_Projection.xlsx (course template + Assumptions + 3-Year P&L),
+                          KoraFlow_Financial_Plan.pdf
+06_MVP/                   app/index.html (working web app), KoraFlow_MVP_Plan_and_User_Testing.pdf, README.md,
+                          Evidence/Prototype_Screens/, Evidence/User_Tests/ (real test evidence goes here)
+07_Contribution_Declarations/   empty, ready for the declarations
 _Working/                 editable Word sources: 01_Project_Roadmap.docx,
-                          01_Individual/ (3 individual .docx), 03_Market_Validation/ (4 .docx, KoraFlow_Survey_GoogleForm.gs, Survey_Links.txt)
+                          01_Individual/ (3 individual .docx), 03_Market_Validation/ (5 .docx, KoraFlow_Survey_GoogleForm.gs, Survey_Links.txt),
+                          04_BMC/, 05_Financials/, 06_MVP/ (one .docx each)
 ```
 
 Live survey (version 2, created 11 Nov 2026): https://docs.google.com/forms/d/e/1FAIpQLSc1kRs7veqK0_JuiYsGTw5xPiMJoiZJaQeINI-6smRs-KlXjg/viewform (edit link and responses sheet in `_Working/03_Market_Validation/Survey_Links.txt`)
@@ -141,7 +148,7 @@ File naming: individual documents are `First_Last_StudentID_Individual`; group d
 ## Still to confirm with the lecturer
 
 - Business plan Word template (referenced in the brief but not provided)
-- 3-year profit and loss, while the spreadsheet covers only 1 year
+- 3-year profit and loss, while the spreadsheet covers only 1 year (we filled the 1-year template and added a 3-Year P&L sheet)
 - ZIP name: `01_01_202303596` or `001_01_202303596`
 
 ## Rules we follow
