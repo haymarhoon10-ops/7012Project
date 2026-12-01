@@ -151,7 +151,7 @@ func (a *App) renderHome(w http.ResponseWriter, r *http.Request, f createForm) {
 	}
 	a.render(w, "home", map[string]any{
 		"Form": f, "Formats": Formats, "Upcoming": upcoming, "Past": past, "Now": now,
-		"Flash": takeFlash(w, r), "OGImage": a.base(r) + "/og.png", "URL": a.base(r) + "/",
+		"Flash": takeFlash(w, r), "OGImage": a.base(r) + "/og.jpg", "URL": a.base(r) + "/",
 	})
 }
 
@@ -307,7 +307,7 @@ func (a *App) buildView(r *http.Request, g *Game) *GameView {
 	v := &GameView{G: g, Now: now, Admin: isAdmin(r, g), Skills: []int{1, 2, 3, 4, 5}, Formats: Formats}
 	v.URL = base + "/g/" + g.ID
 	v.AdminURL = v.URL + "/admin?k=" + g.AdminToken
-	v.OGImage = fmt.Sprintf("%s/g/%s/og.png?v=%d", base, g.ID, g.Version)
+	v.OGImage = fmt.Sprintf("%s/g/%s/og.jpg?v=%d", base, g.ID, g.Version)
 	v.Me = g.ByDevice(deviceIfAny(r))
 	v.Share, v.Cost = bhd(g.Share()), bhd(g.CostFils)
 	v.In, v.Paid, v.Waiting = len(g.Committed()), g.FullyPaidCount(), len(g.Waitlist())
@@ -743,7 +743,7 @@ func (a *App) venues(w http.ResponseWriter, r *http.Request) {
 		a.fail(w, r, err)
 		return
 	}
-	a.render(w, "venues", map[string]any{"Venues": vs, "OGImage": a.base(r) + "/og.png", "URL": a.base(r) + "/venues"})
+	a.render(w, "venues", map[string]any{"Venues": vs, "OGImage": a.base(r) + "/og.jpg", "URL": a.base(r) + "/venues"})
 }
 
 func (a *App) venue(w http.ResponseWriter, r *http.Request) {
@@ -787,7 +787,7 @@ func (a *App) venue(w http.ResponseWriter, r *http.Request) {
 	a.render(w, "venue", map[string]any{
 		"V": v, "Rows": rows, "Prepaid": prepaid, "Value": bhdNum(value), "Refills": refills,
 		"Commission": bhd(commission), "Rates": []int{300, 400, 500}, "Flash": takeFlash(w, r),
-		"OGImage": a.base(r) + "/og.png", "URL": a.base(r) + "/venues/" + slug,
+		"OGImage": a.base(r) + "/og.jpg", "URL": a.base(r) + "/venues/" + slug,
 	})
 }
 
@@ -810,5 +810,5 @@ func (a *App) venueTerms(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) about(w http.ResponseWriter, r *http.Request) {
-	a.render(w, "about", map[string]any{"OGImage": a.base(r) + "/og.png", "URL": a.base(r) + "/about"})
+	a.render(w, "about", map[string]any{"OGImage": a.base(r) + "/og.jpg", "URL": a.base(r) + "/about"})
 }

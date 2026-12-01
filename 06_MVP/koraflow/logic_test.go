@@ -221,8 +221,8 @@ func TestHTTPFlow(t *testing.T) {
 		t.Fatal("player should be locked")
 	}
 	// Preview image renders.
-	res = must(player.Get(gameURL + "/og.png"))
-	if res.Header.Get("Content-Type") != "image/png" || len(readAll(res)) < 5000 {
+	res = must(player.Get(gameURL + "/og.jpg"))
+	if res.Header.Get("Content-Type") != "image/jpeg" || len(readAll(res)) < 5000 {
 		t.Fatal("og image")
 	}
 	for _, p := range []string{"/", "/venues", "/venues/isa-town-pitch", "/about"} {

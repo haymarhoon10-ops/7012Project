@@ -7,7 +7,7 @@
 <meta property="og:description" content="{{.OGDesc}}">
 <meta property="og:url" content="{{.URL}}">
 <meta property="og:image" content="{{.OGImage}}">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{.OGTitle}}">
@@ -19,7 +19,7 @@
 {{with .Flash}}<div class="toast" role="status">{{.}}</div>{{end}}
 
 {{if .New}}
-<div class="card" style="border-color:var(--brand)">
+<div class="card accent">
   <h2>🎉 Game created</h2>
   <p class="small">Send the link to your WhatsApp group. Players tap it, add their name and reply. You're already in as the organizer.</p>
   <div class="note warn small"><b>Save your organizer link</b>This phone is set up as organizer. To manage the game from another phone, or to add a co-organizer, use the private link in the Organizer section below.</div>
@@ -27,7 +27,7 @@
 {{end}}
 
 <!-- Game summary -->
-<div class="card">
+<div class="card match">
   <div class="h2row"><span class="pill {{.StatusClass}}">{{.Status}}</span><span class="tiny muted">by {{$g.Organizer}}</span></div>
   <h1 dir="auto">{{$g.Title}}</h1>
   <ul class="meta">
@@ -115,8 +115,8 @@
 
 {{if .Admin}}
 <!-- Organizer -->
-<div class="card" id="org" style="border-color:var(--brand)">
-  <div class="h2row"><h2>Organizer</h2><span class="pill good">Only you see this</span></div>
+<div class="card accent" id="org">
+  <div class="h2row"><h2>Organizer</h2><span class="pill ghost">Only you see this</span></div>
 
   {{range .Claims}}
   <form method="post" action="/g/{{$g.ID}}/org" class="todo">

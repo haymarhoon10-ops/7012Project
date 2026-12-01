@@ -17,11 +17,18 @@
 </div>
 {{end}}
 
-<div class="card hero" id="create">
-  {{if not .Upcoming}}<h1>Turn "maybe" into confirmed players</h1>
-  <p class="lead">Create a game, drop the link in your WhatsApp group, and let every player confirm and pay their share themselves.</p>{{else}}<h2>Create a game</h2>{{end}}
-  <form method="post" action="/games" style="margin-top:6px">
+{{if not .Upcoming}}
+<section class="hero-band photo">
+  <h1><s>Maybe</s> → <mark>confirmed</mark> players.</h1>
+  <p class="lead">Drop one link in your WhatsApp group. Every player confirms, pays their share and locks their spot. No more chasing the list.</p>
+  <div class="chips"><span>⚡ No app</span><span>👤 No sign-up</span><span>🔒 Pay to lock</span><span>⚖️ Balanced teams</span></div>
+</section>
+{{end}}
+<div class="card" id="create">
+  <h2>Create a game</h2>
+  <form method="post" action="/games" >
     {{with .Form.Error}}<div class="err" role="alert">{{.}}</div>{{end}}
+    <div class="formsec">The game</div>
     <label for="title">Game name</label>
     <input type="text" id="title" name="title" required maxlength="60" placeholder="Thursday 5-a-side" value="{{.Form.Title}}" dir="auto">
     <div class="row2">
@@ -39,6 +46,7 @@
     </div>
     <label for="needed">Format</label>
     <select id="needed" name="needed">{{range .Formats}}<option value="{{.N}}"{{if eq .N $.Form.Needed}} selected{{end}}>{{.Label}}</option>{{end}}</select>
+    <div class="formsec">You</div>
     <div class="row2">
       <div><label for="organizer">Your name</label>
         <input type="text" id="organizer" name="organizer" required maxlength="30" autocomplete="given-name" value="{{.Form.Organizer}}" dir="auto"></div>
@@ -51,17 +59,19 @@
           <option value="5"{{if eq .Form.Skill 5}} selected{{end}}>5 · Very strong</option>
         </select></div>
     </div>
-    <label class="check" style="margin-top:16px"><input type="checkbox" name="pay_lock" value="1"{{if .Form.PayLock}} checked{{end}}>
+    <div class="formsec">Payments</div>
+    <label class="check" style="margin-top:12px"><input type="checkbox" name="pay_lock" value="1"{{if .Form.PayLock}} checked{{end}}>
       <span>Players pay their share to lock a spot<br><span class="hint">Switch off for a reliable group that settles up later.</span></span></label>
     <label for="pay_to">Where players send money (optional)</label>
     <input type="text" id="pay_to" name="pay_to" maxlength="60" placeholder="BenefitPay number, e.g. 3xxx xxxx" value="{{.Form.PayTo}}">
     <div class="hint">Shown to everyone with the game link. Payments stay in BenefitPay: you mark each player as paid.</div>
-    <button type="submit" class="full" style="margin-top:18px">Create game and get the link</button>
+    <button type="submit" class="full" style="margin-top:22px">Create game & get the link →</button>
   </form>
 </div>
 
 {{if not .Upcoming}}
 <div class="card">
+  <img class="illus" src="/static/empty.jpg" alt="" width="640" height="545" loading="lazy">
   <h2>How it works</h2>
   <ol class="steps">
     <li><span>Share one link to the group. No app, no sign-up.</span></li>

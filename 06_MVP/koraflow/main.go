@@ -95,7 +95,7 @@ func (a *App) routes() http.Handler {
 	mux.HandleFunc("POST /games", a.createGame)
 	mux.HandleFunc("GET /g/{id}", a.gamePage)
 	mux.HandleFunc("GET /g/{id}/v", a.gameVersion)
-	mux.HandleFunc("GET /g/{id}/og.png", a.gameOG)
+	mux.HandleFunc("GET /g/{id}/og.jpg", a.gameOG)
 	mux.HandleFunc("GET /g/{id}/admin", a.adminLink)
 	mux.HandleFunc("POST /g/{id}/join", a.join)
 	mux.HandleFunc("POST /g/{id}/me", a.me)
@@ -104,7 +104,7 @@ func (a *App) routes() http.Handler {
 	mux.HandleFunc("GET /venues/{slug}", a.venue)
 	mux.HandleFunc("POST /venues/{slug}", a.venueTerms)
 	mux.HandleFunc("GET /about", a.about)
-	mux.HandleFunc("GET /og.png", a.siteOG)
+	mux.HandleFunc("GET /og.jpg", a.siteOG)
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("ok")) })
 	static, _ := fs.Sub(staticFS, "static")
 	fileServer := http.StripPrefix("/static/", http.FileServer(http.FS(static)))
@@ -113,7 +113,7 @@ func (a *App) routes() http.Handler {
 		fileServer.ServeHTTP(w, r)
 	}))
 	mux.HandleFunc("GET /favicon.ico", func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, "/static/icon.svg", http.StatusMovedPermanently)
+		http.Redirect(w, r, "/static/logo-192.png", http.StatusMovedPermanently)
 	})
 	return secure(mux)
 }

@@ -6,12 +6,14 @@ import (
 	"image"
 	"image/color"
 	"image/draw"
+	"image/jpeg"
 	"image/png"
 	"math"
 	"net/http"
 	"strings"
 	"sync"
 
+	xdraw "golang.org/x/image/draw"
 	"golang.org/x/image/font"
 	"golang.org/x/image/font/gofont/gobold"
 	"golang.org/x/image/font/gofont/goregular"
@@ -23,6 +25,8 @@ import (
 // ogRenderer draws the 1200x630 link preview image that WhatsApp shows for a game link.
 type ogRenderer struct {
 	bold, reg *opentype.Font
+	logo      image.Image
+	photo     image.Image
 	mu        sync.Mutex
 	faces     map[string]font.Face
 	cache     map[string][]byte
@@ -37,7 +41,16 @@ func newOGRenderer() (*ogRenderer, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &ogRenderer{bold: b, reg: r, faces: map[string]font.Face{}, cache: map[string][]byte{}}, nil
+	o := &ogRenderer{bold: b, reg: r, faces: map[string]font.Face{}, cache: map[string][]byte{}}
+	if f, err := staticFS.Open("static/logo-96.png"); err == nil {
+		o.logo, _ = png.Decode(f)
+		f.Close()
+	}
+	if f, err := staticFS.Open("static/hero.jpg"); err == nil {
+		o.photo, _ = jpeg.Decode(f)
+		f.Close()
+	}
+	return o, nil
 }
 
 func (o *ogRenderer) face(bold bool, size float64) font.Face {
@@ -71,8 +84,8 @@ var (
 	ogLine   = color.RGBA{0xff, 0xff, 0xff, 0x22}
 	ogWhite  = color.RGBA{0xff, 0xff, 0xff, 0xff}
 	ogSoft   = color.RGBA{0xd8, 0xf0, 0xe2, 0xff}
-	ogInk    = color.RGBA{0x0b, 0x3d, 0x25, 0xff}
-	ogAmber  = color.RGBA{0xff, 0xc8, 0x5a, 0xff}
+	ogInk    = color.RGBA{0x0b, 0x1a, 0x02, 0xff}
+	ogLime   = color.RGBA{0xc4, 0xf5, 0x40, 0xff}
 )
 
 type ogCard struct {
@@ -91,46 +104,57 @@ func (o *ogRenderer) render(c ogCard) []byte {
 	}
 	const W, H = 1200, 630
 	img := image.NewRGBA(image.Rect(0, 0, W, H))
-	draw.Draw(img, img.Bounds(), &image.Uniform{ogGreen}, image.Point{}, draw.Src)
-	// Pitch stripes and markings on the right.
-	for x := 0; x < W; x += 120 {
-		if (x/120)%2 == 0 {
-			fillRect(img, x, 0, x+120, H, ogGreen2)
+	draw.Draw(img, img.Bounds(), &image.Uniform{color.RGBA{6, 13, 9, 255}}, image.Point{}, draw.Src)
+	if o.photo != nil {
+		b := o.photo.Bounds()
+		// Cover-fit the photo, anchored right so the players stay in view.
+		sh := H
+		sw := b.Dx() * H / b.Dy()
+		if sw < W {
+			sw, sh = W, b.Dy()*W/b.Dx()
 		}
+		xdraw.ApproxBiLinear.Scale(img, image.Rect(W-sw, (H-sh)/2, W, (H-sh)/2+sh), o.photo, b, xdraw.Src, nil)
 	}
-	fillRect(img, 0, 0, W, H, color.RGBA{0x0b, 0x5e, 0x37, 0x90}) // soften stripes
-	ring(img, 1080, 315, 150, 4, ogLine)
-	fillRect(img, 1078, 0, 1082, H, ogLine)
-	ring(img, 1080, 315, 10, 10, ogLine)
+	// Dark gradient from the left so the text reads.
+	for x := 0; x < W; x++ {
+		a := 245 - x*200/W
+		if a < 70 {
+			a = 70
+		}
+		fillRect(img, x, 0, x+1, H, color.RGBA{6, 13, 9, uint8(a)})
+	}
 
 	x := 72
-	o.text(img, "KoraFlow", true, 34, x+52, 92, ogWhite)
-	ball(img, x+20, 80, 20)
+	o.text(img, "Kora", true, 36, x+64, 94, ogWhite)
+	o.text(img, "Flow", true, 36, x+64+font.MeasureString(o.face(true, 36), "Kora").Round(), 94, ogLime)
+	if o.logo != nil {
+		xdraw.CatmullRom.Scale(img, image.Rect(x, 50, x+52, 102), o.logo, o.logo.Bounds(), xdraw.Over, nil)
+	}
 	if c.Badge != "" {
 		f := o.face(true, 26)
 		w := font.MeasureString(f, c.Badge).Round()
 		bx := W - 72 - w - 40
-		roundRect(img, bx, 52, bx+w+40, 102, 25, ogAmber)
+		roundRect(img, bx, 52, bx+w+40, 102, 25, ogLime)
 		o.text(img, c.Badge, true, 26, bx+20, 87, ogInk)
 	}
-	o.text(img, fit(o.face(true, 70), c.Title, 940), true, 70, x, 230, ogWhite)
-	o.text(img, fit(o.face(false, 38), c.Line1, 960), false, 38, x, 300, ogSoft)
-	o.text(img, fit(o.face(false, 38), c.Line2, 960), false, 38, x, 352, ogSoft)
+	o.text(img, fit(o.face(true, 72), c.Title, 1000), true, 72, x, 232, ogWhite)
+	o.text(img, fit(o.face(false, 38), c.Line1, 1000), false, 38, x, 302, ogSoft)
+	o.text(img, fit(o.face(false, 38), c.Line2, 1000), false, 38, x, 354, ogSoft)
 
 	// Bottom panel.
-	roundRect(img, x, 420, W-72, 570, 28, ogWhite)
-	o.text(img, c.Big, true, 64, x+36, 518, ogInk)
-	bw := font.MeasureString(o.face(true, 64), c.Big).Round()
-	o.text(img, c.BigSub, false, 34, x+36+bw+18, 516, color.RGBA{0x4a, 0x5d, 0x53, 0xff})
+	roundRectBlend(img, x, 420, W-72, 570, 28, color.RGBA{0, 0, 0, 150})
+	o.text(img, c.Big, true, 68, x+36, 520, ogLime)
+	bw := font.MeasureString(o.face(true, 68), c.Big).Round()
+	o.text(img, c.BigSub, false, 34, x+36+bw+20, 516, ogSoft)
 	if c.Progress >= 0 {
 		px0, px1 := 760, W-108
-		roundRect(img, px0, 486, px1, 506, 10, color.RGBA{0xe3, 0xea, 0xe5, 0xff})
+		roundRect(img, px0, 486, px1, 506, 10, color.RGBA{0x2a, 0x3a, 0x30, 0xff})
 		if c.Progress > 0 {
-			roundRect(img, px0, 486, px0+max(20, int(float64(px1-px0)*math.Min(1, c.Progress))), 506, 10, ogGreen2)
+			roundRect(img, px0, 486, px0+max(20, int(float64(px1-px0)*math.Min(1, c.Progress))), 506, 10, ogLime)
 		}
 	}
 	var buf bytes.Buffer
-	png.Encode(&buf, img)
+	jpeg.Encode(&buf, img, &jpeg.Options{Quality: 84})
 	if len(o.cache) > 300 {
 		o.cache = map[string][]byte{}
 	}
@@ -181,6 +205,29 @@ func roundRect(img *image.RGBA, x0, y0, x1, y1, r int, c color.RGBA) {
 			}
 		}
 	}
+}
+
+func roundRectBlend(img *image.RGBA, x0, y0, x1, y1, r int, c color.RGBA) {
+	mask := image.NewAlpha(img.Bounds())
+	for y := y0; y < y1; y++ {
+		for x := x0; x < x1; x++ {
+			dx, dy := 0, 0
+			if x < x0+r {
+				dx = x0 + r - x
+			} else if x >= x1-r {
+				dx = x - (x1 - r - 1)
+			}
+			if y < y0+r {
+				dy = y0 + r - y
+			} else if y >= y1-r {
+				dy = y - (y1 - r - 1)
+			}
+			if dx*dx+dy*dy <= r*r {
+				mask.SetAlpha(x, y, color.Alpha{255})
+			}
+		}
+	}
+	draw.DrawMask(img, img.Bounds(), &image.Uniform{c}, image.Point{}, mask, img.Bounds().Min, draw.Over)
 }
 
 func ring(img *image.RGBA, cx, cy, r, w int, c color.RGBA) {
@@ -264,7 +311,7 @@ func (a *App) gameOG(w http.ResponseWriter, r *http.Request) {
 	if !a.og.renderable(c.Line1) {
 		c.Line1 = "Casual football · Bahrain"
 	}
-	w.Header().Set("Content-Type", "image/png")
+	w.Header().Set("Content-Type", "image/jpeg")
 	w.Header().Set("Cache-Control", "public, max-age=300")
 	w.Write(a.og.render(c))
 }
@@ -276,7 +323,7 @@ func (a *App) siteOG(w http.ResponseWriter, r *http.Request) {
 		Line2: "I'm in · pay to lock · waitlist · balanced teams",
 		Big:   "One link.", BigSub: "No app, no sign-up.", Progress: -1,
 	}
-	w.Header().Set("Content-Type", "image/png")
+	w.Header().Set("Content-Type", "image/jpeg")
 	w.Header().Set("Cache-Control", "public, max-age=86400")
 	w.Write(a.og.render(c))
 }
