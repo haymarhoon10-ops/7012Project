@@ -73,10 +73,10 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 - **Done:** template filled (`KoraFlow_Financial_Projection.xlsx`, Inputs tab + Assumptions + 3-Year P&L sheets) and `KoraFlow_Financial_Plan.pdf`. Year 1 −445, Year 2 +2,154, Year 3 +5,376 BHD. **Team to check** the assumptions (venue numbers, gateway fee).
 - **Files:** `05_Financials/`
 
-### 6. MVP and user testing: 🟡 app built, tests outstanding
+### 6. MVP and user testing: 🟡 app built and online, tests outstanding
 - **Course file:** `IT7012_MVP_Development_Workbook - Part 1.docx`
-- **Produce:** a working web app (WhatsApp game link, I'm in / maybe-deadline, pay-to-lock, live cost per head, waitlist, balanced teams, re-plan, venue view), tests with 5 users, and improvements.
-- **Done:** working web app `06_MVP/app/index.html`, MVP plan and user-test record sheets. **To do:** test with at least 5 real users, fill in Section 7, then one improvement round.
+- **Produce:** a working web app (WhatsApp game link, I'm in / maybe-deadline, pay-to-lock, waitlist, balanced teams, re-plan, venue view), tests with 5 users, and improvements.
+- **Done:** Go web app `06_MVP/koraflow/` deployed on Railway, each tester on their own phone; MVP workbook updated for the Go app; app screenshots in `06_MVP/Evidence/App_Screens/`. **To do:** test with at least 5 real users, fill in Section 7 and the record sheets, then one improvement round.
 - **Files:** `06_MVP/`
 
 ### 7. Marketing and go-to-market: ⬜ (not marked on its own)
@@ -129,9 +129,9 @@ Not submitted: `_Working/`, `00_Course_Materials/` (the brief and blank template
 04_BMC/                   KoraFlow_Business_Model_Canvas (.docx, .pdf, .png), KoraFlow_BMC_Workbook (.docx + .pdf)
 05_Financials/            KoraFlow_Financial_Projection.xlsx (course template + Assumptions + 3-Year P&L),
                           KoraFlow_Financial_Plan (.docx + .pdf)
-06_MVP/                   app/index.html (working web app), KoraFlow_MVP_Plan_and_User_Testing (.docx + .pdf), README.md,
-                          Evidence/Prototype_Screens/, Evidence/User_Tests/ (real test evidence goes here)
-07_Contribution_Declarations/   empty, ready for the declarations
+06_MVP/                   koraflow/ (Go web app), app/index.html (first prototype), KoraFlow_MVP_Plan_and_User_Testing (.docx + .pdf),
+                          README.md, Evidence/App_Screens/, Evidence/Prototype_Screens/, Evidence/User_Tests/ (real test evidence goes here)
+07_Contribution_Declarations/   one declaration per student (.docx), to fill in, sign, and save as PDF
 _Working/                 not submitted: 01_Project_Roadmap.docx, 01_Individual/ (3 individual .docx),
                           03_Market_Validation/ (KoraFlow_Survey_GoogleForm.gs, Survey_Links.txt)
 ```
