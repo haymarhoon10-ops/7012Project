@@ -113,7 +113,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 
 ## Working folder
 
-The numbered folders hold only the final files that go into the ZIP: PDFs, plus the Excel matrix. The editable Word files and the survey script live in `_Working/`, using the same subfolder names, and are not submitted. After editing a Word file in `_Working/`, export it to PDF in Word and save the PDF over the matching file in the numbered folder.
+From Stage 3 on, each Word file sits next to its PDF in the numbered folder (for example `04_BMC/KoraFlow_BMC_Workbook.docx` and `.pdf`). After editing a Word file, use File → Save As → PDF in Word and save over the PDF beside it. Before zipping, leave the .docx files out of the ZIP unless the lecturer wants them (the business plan is the exception: it is submitted as .docx). Stage 1 Word files, the roadmap and the survey script are still in `_Working/`, which is not submitted.
 
 Not submitted: `_Working/`, `00_Course_Materials/` (the brief and blank templates) and the planning files at the top (`README.md`, `00_Requirements_Checklist.md`, `Course_Slide_Reference.md`, `01_Project_Roadmap.pdf`).
 
@@ -122,19 +122,18 @@ Not submitted: `_Working/`, `00_Course_Materials/` (the brief and blank template
 01_Individual/            Hasan_Marhoon_202303596_Individual.pdf, Sayed_Ali_Almusawi_202304831_Individual.pdf,
                           Hussain_Ali_Kadhem_202304829_Individual.pdf, Personality_Screenshots/
 02_Idea_Evaluation/       Idea_Evaluation_Matrix.xlsx
-03_Market_Validation/     KoraFlow_Market_Validation_Report.pdf, KoraFlow_Competitor_Analysis.pdf,
-                          KoraFlow_Interview_Guide.pdf, KoraFlow_Milestone3_Pack.pdf,
-                          Evidence/ (survey export, form summary charts, organizer interview record sheets,
+03_Market_Validation/     KoraFlow_Market_Validation_Report, KoraFlow_Competitor_Analysis,
+                          KoraFlow_Interview_Guide, KoraFlow_Milestone3_Pack (each .docx + .pdf),
+                          Evidence/ (survey export, form summary charts, organizer interview record sheets .docx + .pdf,
                           call logs with names and numbers hidden)
-04_BMC/                   KoraFlow_Business_Model_Canvas.pdf (+ .png), KoraFlow_BMC_Workbook.pdf
+04_BMC/                   KoraFlow_Business_Model_Canvas (.docx, .pdf, .png), KoraFlow_BMC_Workbook (.docx + .pdf)
 05_Financials/            KoraFlow_Financial_Projection.xlsx (course template + Assumptions + 3-Year P&L),
-                          KoraFlow_Financial_Plan.pdf
-06_MVP/                   app/index.html (working web app), KoraFlow_MVP_Plan_and_User_Testing.pdf, README.md,
+                          KoraFlow_Financial_Plan (.docx + .pdf)
+06_MVP/                   app/index.html (working web app), KoraFlow_MVP_Plan_and_User_Testing (.docx + .pdf), README.md,
                           Evidence/Prototype_Screens/, Evidence/User_Tests/ (real test evidence goes here)
 07_Contribution_Declarations/   empty, ready for the declarations
-_Working/                 editable Word sources: 01_Project_Roadmap.docx,
-                          01_Individual/ (3 individual .docx), 03_Market_Validation/ (5 .docx, KoraFlow_Survey_GoogleForm.gs, Survey_Links.txt),
-                          04_BMC/, 05_Financials/, 06_MVP/ (one .docx each)
+_Working/                 not submitted: 01_Project_Roadmap.docx, 01_Individual/ (3 individual .docx),
+                          03_Market_Validation/ (KoraFlow_Survey_GoogleForm.gs, Survey_Links.txt)
 ```
 
 Live survey (version 2, created 11 Nov 2026): https://docs.google.com/forms/d/e/1FAIpQLSc1kRs7veqK0_JuiYsGTw5xPiMJoiZJaQeINI-6smRs-KlXjg/viewform (edit link and responses sheet in `_Working/03_Market_Validation/Survey_Links.txt`)

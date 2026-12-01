@@ -22,7 +22,7 @@ To switch it on: repository Settings → Pages → Source "Deploy from a branch"
 
 ## Files
 - `app/index.html`: the app
-- `KoraFlow_MVP_Plan_and_User_Testing.pdf`: MVP workbook answers, test plan, and the record sheet for 5 real users (editable source in `_Working/06_MVP/`)
+- `KoraFlow_MVP_Plan_and_User_Testing.pdf`: MVP workbook answers, test plan, and the record sheet for 5 real users (editable Word version next to it)
 - `Evidence/Prototype_Screens/`: screenshots of the main journey
 - `Evidence/User_Tests/`: add real test evidence here (photos, screenshots, notes, with consent)
 
