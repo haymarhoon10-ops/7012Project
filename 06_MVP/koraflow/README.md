@@ -1,7 +1,7 @@
 # KoraFlow (Go web app)
 
 The working KoraFlow MVP for Stage 6 user testing. Each tester opens the game link on their own phone.
-It replaces the single-file prototype in `../app/index.html` (kept for reference).
+It replaces an earlier single-file prototype.
 
 Stack: Go standard library (`net/http`, `html/template`), SQLite (pure Go driver, no C compiler needed),
 plain CSS and a small script. One binary, one database file.

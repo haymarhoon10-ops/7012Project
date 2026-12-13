@@ -14,10 +14,9 @@
 
 ## Files
 - `koraflow/`: the app (Go). How to run and deploy: `koraflow/README.md`
-- `app/index.html`: the first single-file prototype (kept for reference; data stayed on one phone)
 - `KoraFlow_MVP_Plan_and_User_Testing.docx`: MVP workbook answers, test plan, and the record sheet for 5 real users
+- `KoraFlow_User_Test_Kit.docx` / `.pdf`: printable test script, tasks by role, record sheet and results summary
 - `Evidence/App_Screens/`: screenshots of the Go app with demo players
-- `Evidence/Prototype_Screens/`: screenshots of the earlier single-file prototype
 - `Evidence/User_Tests/`: real test evidence (photos, screenshots, notes, with consent)
 
 ## Changes made from evidence
@@ -25,3 +24,10 @@
 - Pay-to-lock can be switched off, and the payment step states the refund guarantee: Organizer 1 warned some players may not want to pay in advance.
 - Moved from one shared phone to a real link on each player's phone, so the test matches real use in a WhatsApp group.
 - Organizer-verified levels, because strangers who join a group often overrate themselves.
+
+## Still to do (checked 14 Dec 2026)
+- Test with at least 5 real users on their own phones using `KoraFlow_User_Test_Kit.pdf`, and save the evidence in `Evidence/User_Tests/`.
+- Fill in Section 7 of `KoraFlow_MVP_Plan_and_User_Testing.docx` ("What we learned" and "Decision" still say `[Team to complete]`) and the record sheets, then re-export the PDF.
+- Make one improvement round from the results and add it to "Changes made from evidence" above.
+- Confirm the Railway volume is mounted at `/data` (the Docker image sets `DB_PATH=/data/koraflow.db`), so data survives a redeploy.
+- `go vet ./...` passes; run `go test ./...` in `koraflow/` on a PC where Windows Application Control does not block test programs.

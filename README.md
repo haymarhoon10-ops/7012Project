@@ -55,7 +55,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 - **Done:**
   - ✅ Interview guide, with organizer and venue versions
   - ✅ Google Form survey script (includes the concept page)
-  - ✅ Milestone 3 pack: form setup, share messages, targets, evidence list and tracker
+  - ✅ Milestone 3 pack: form setup, share messages, targets, evidence list and tracker (now in `_Archive/03_Market_Validation/`, not submitted)
   - ✅ Competitor analysis
   - ✅ 30 valid survey responses, 2 venue interviews (23 Nov) and 2 organizer interviews (25 and 29 Nov), with anonymised call logs
   - ✅ Validation report complete: decision is **Refine** (beachhead narrowed to larger groups, pay-to-lock kept, live cost per head dropped)
@@ -76,19 +76,22 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 ### 6. MVP and user testing: 🟡 app built and online, tests outstanding
 - **Course file:** `IT7012_MVP_Development_Workbook - Part 1.docx`
 - **Produce:** a working web app (WhatsApp game link, I'm in / maybe-deadline, pay-to-lock, waitlist, balanced teams, re-plan, venue view), tests with 5 users, and improvements.
-- **Done:** Go web app `06_MVP/koraflow/` deployed on Railway, each tester on their own phone; MVP workbook updated for the Go app; app screenshots in `06_MVP/Evidence/App_Screens/`. **To do:** test with at least 5 real users, fill in Section 7 and the record sheets, then one improvement round.
+- **Done:** Go web app `06_MVP/koraflow/` deployed on Railway (https://7012project-production.up.railway.app), each tester on their own phone; MVP workbook updated for the Go app; app screenshots in `06_MVP/Evidence/App_Screens/`. **To do:** test with at least 5 real users, fill in Section 7 and the record sheets, then one improvement round.
 - **Files:** `06_MVP/`
 
 ### 7. Marketing and go-to-market: ⬜ (not marked on its own)
 - **Course file:** `IT7012_Session2_Startup_Go_to_Market_Workbook_v2.docx`
 - **Produce:** brand, positioning, 2 marketing assets, funnel, 30-second pitch and a retention plan. These feed the business plan and the pitch.
 
-### 8. Final pitch: ⬜
+### 8. Final pitch: 🟡 deck drafted
 - **Course file:** `IT7012_Startup_Pitch_Practical_Workbook.docx`
 - **Produce:** a 10-minute deck, a live MVP demo and Q&A prep. Every member presents.
+- **Done:** `KoraFlow_Pitch.pptx`: 10 slides built from the business plan. Speaker notes name the presenter for each slide (Hasan: 1, 2, 4, 8, 10; Hussain: 3, 5, 9; Sayed: 6, 7), hold the step-by-step live-demo script (slide 5) and the Q&A split (slide 10). **To do:** put the real test results on slide 9 and rehearse to 10 minutes.
 - **Files:** `KoraFlow_Pitch.pptx`
 
-### 9. Business plan and submission: ⬜
+### 9. Business plan and submission: 🟡 draft done
+- **Draft:** `KoraFlow_Business_Plan.docx` (sections 1 to 16 and appendices; Section 13 user testing still pending)
+- **Declarations:** "My part" pre-filled for each member from Section 2.1 of the business plan; each member checks it, adds the share % and signs.
 - **Produce:**
   - Word business plan with a cover page (business name, names, IDs, stream, course, date)
   - Each member's responsibilities
@@ -113,32 +116,52 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 
 ## Working folder
 
-From Stage 3 on, each Word file sits next to its PDF in the numbered folder (for example `04_BMC/KoraFlow_BMC_Workbook.docx` and `.pdf`). After editing a Word file, use File → Save As → PDF in Word and save over the PDF beside it. Before zipping, leave the .docx files out of the ZIP unless the lecturer wants them (the business plan is the exception: it is submitted as .docx). Stage 1 Word files, the roadmap and the survey script are still in `_Working/`, which is not submitted.
+Each Word file sits next to its PDF in the numbered folder (for example `04_BMC/KoraFlow_BMC_Workbook.docx` and `.pdf`). The PDFs were re-exported from Word on 14 Dec 2026. After editing a Word file, use File → Save As → PDF in Word and save over the PDF beside it. Before zipping, leave the .docx files out of the ZIP unless the lecturer wants them (the business plan is the exception: it is submitted as .docx).
 
-Not submitted: `_Working/`, `00_Course_Materials/` (the brief and blank templates) and the planning files at the top (`README.md`, `00_Requirements_Checklist.md`, `Course_Slide_Reference.md`, `01_Project_Roadmap.pdf`).
+Not submitted: `_Archive/` (older PDF exports, the course brief and templates in `_Archive/00_Course_Materials/`, the roadmap, `00_Requirements_Checklist.md`, `Course_Slide_Reference.md`, the Milestone 3 pack and `_Archive/_Working/`) and this `README.md`.
 
 ```
-00_Course_Materials/      Entrepreneurship_Group_Final_Project_Brief.pdf, Session2_Activity_Part1_Template.pdf
-01_Individual/            Hasan_Marhoon_202303596_Individual.pdf, Sayed_Ali_Almusawi_202304831_Individual.pdf,
-                          Hussain_Ali_Kadhem_202304829_Individual.pdf, Personality_Screenshots/
+KoraFlow_Business_Plan.docx   business plan (submitted as .docx)
+KoraFlow_Pitch.pptx           final pitch deck, with speaker notes and the live-demo script
+01_Individual/            Hasan_Marhoon_202303596_Individual, Sayed_Ali_Almusawi_202304831_Individual,
+                          Hussain_Ali_Kadhem_202304829_Individual (each .docx + .pdf), Personality_Screenshots/
 02_Idea_Evaluation/       Idea_Evaluation_Matrix.xlsx
-03_Market_Validation/     KoraFlow_Market_Validation_Report, KoraFlow_Competitor_Analysis,
-                          KoraFlow_Interview_Guide, KoraFlow_Milestone3_Pack (each .docx + .pdf),
-                          Evidence/ (survey export, form summary charts, organizer interview record sheets .docx + .pdf,
+03_Market_Validation/     KoraFlow_Market_Validation_Report, KoraFlow_Competitor_Analysis, KoraFlow_Interview_Guide (each .docx + .pdf),
+                          Evidence/ (survey export .xlsx, Google_Forms_Charts/, organizer interview record sheets .docx + .pdf,
                           call logs with names and numbers hidden)
 04_BMC/                   KoraFlow_Business_Model_Canvas (.docx, .pdf, .png), KoraFlow_BMC_Workbook (.docx + .pdf)
 05_Financials/            KoraFlow_Financial_Projection.xlsx (course template + Assumptions + 3-Year P&L),
                           KoraFlow_Financial_Plan (.docx + .pdf)
-06_MVP/                   koraflow/ (Go web app), app/index.html (first prototype), KoraFlow_MVP_Plan_and_User_Testing (.docx + .pdf),
-                          README.md, Evidence/App_Screens/, Evidence/Prototype_Screens/, Evidence/User_Tests/ (real test evidence goes here)
-07_Contribution_Declarations/   one declaration per student (.docx), to fill in, sign, and save as PDF
-_Working/                 not submitted: 01_Project_Roadmap.docx, 01_Individual/ (3 individual .docx),
-                          03_Market_Validation/ (KoraFlow_Survey_GoogleForm.gs, Survey_Links.txt)
+06_MVP/                   koraflow/ (Go web app), KoraFlow_MVP_Plan_and_User_Testing (.docx + .pdf),
+                          KoraFlow_User_Test_Kit (.docx + .pdf: test script, tasks, record sheet, summary),
+                          README.md, Evidence/App_Screens/, Evidence/User_Tests/ (real test evidence goes here)
+07_Contribution_Declarations/   one declaration per student (.docx + .pdf), "My part" pre-filled; check, add share %, sign, save as PDF again
+_Archive/                 not submitted (see above)
 ```
 
-Live survey (version 2, created 11 Nov 2026): https://docs.google.com/forms/d/e/1FAIpQLSc1kRs7veqK0_JuiYsGTw5xPiMJoiZJaQeINI-6smRs-KlXjg/viewform (edit link and responses sheet in `_Working/03_Market_Validation/Survey_Links.txt`)
+Live app: https://7012project-production.up.railway.app
+
+Live survey (version 2, created 11 Nov 2026): https://docs.google.com/forms/d/e/1FAIpQLSc1kRs7veqK0_JuiYsGTw5xPiMJoiZJaQeINI-6smRs-KlXjg/viewform (edit link and responses sheet in `_Archive/_Working/03_Market_Validation/Survey_Links.txt`)
 
 File naming: individual documents are `First_Last_StudentID_Individual`; group documents start with `KoraFlow_`; a PDF has the same name as its Word source; no spaces or `(1)`/`(2)` copies. Exception: the business plan is submitted as Word (`KoraFlow_Business_Plan.docx`), as the brief requires.
+
+## What's left before submission
+
+Checked on 14 Dec 2026 against the files in this folder. Deadline: 27 Dec 2026.
+
+1. **User tests (MVP, 5 marks): the biggest gap.** The MVP plan scheduled them for 2 to 9 Dec, so they are now late. Print `06_MVP/KoraFlow_User_Test_Kit.pdf` and run at least 5 tests with real users from the target segment; save the evidence in `06_MVP/Evidence/User_Tests/`. Then fill in:
+   - `06_MVP/KoraFlow_MVP_Plan_and_User_Testing.docx` Section 7: "What we learned and the most important change" and "Decision (continue, improve or change direction) and why" still say `[Team to complete]`, and the record sheets are empty.
+   - Business plan Section 13 (User testing): the Result column still says "Pending" for all four measures.
+   - Pitch deck slide 9: replace each "fill in" and the two orange lines.
+   - One improvement round on the app based on the results, then update the "Changes made from evidence" list in `06_MVP/README.md`.
+2. **Pitch rehearsal.** The deck is drafted (`KoraFlow_Pitch.pptx`). Check every slide, practise the live demo with three phones using the script in the slide 5 notes, and time the full run at 10 minutes.
+3. **Contribution declarations.** "My part" is pre-filled for each member from the business plan's responsibilities table. Each member checks and corrects their own, adds the "Share of the work (%)", signs and dates it, then exports it to PDF again.
+4. **Open "team to check" items.** BMC: confirm the side-business path and add the peer feedback. Financials: check the assumptions (venue numbers, gateway fee). Idea matrix: re-score after validation if the lecturer wants it.
+5. **Evidence images.** Copy the original Venue1/Venue2 call-log screenshots, the 6 Google Forms charts and the 11 app screenshots straight from your phones/PC (not through a chat) over the copies in `03_Market_Validation/Evidence/` and `06_MVP/Evidence/App_Screens/`, then swap them into the business plan.
+6. **Final PDF exports.** After the edits above, re-export each changed .docx to PDF from Word. Tip: set Word's user name to the team member's own name (File → Options → General) first, because Word writes it into every file it saves.
+7. **Railway data volume.** Confirm in the Railway dashboard that a volume is mounted at `/data`. The Docker image already sets `DB_PATH=/data/koraflow.db`; without the volume, test data is lost on every redeploy.
+8. **Go tests.** `go vet ./...` passes (14 Dec, Go 1.27.4). `go test ./...` compiles but Windows Application Control on Hasan's PC blocks the test program from running. Run it on another PC, in WSL, or on Railway's build, and note the result here.
+9. **Moodle ZIP.** Hasan builds one ZIP named `01_01_202303596` (confirm the name with the lecturer), with the structure above, leaving out `_Archive/` and `README.md`. Never RAR.
 
 ## Deadline
 
