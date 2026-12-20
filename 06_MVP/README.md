@@ -25,7 +25,7 @@
 - Moved from one shared phone to a real link on each player's phone, so the test matches real use in a WhatsApp group.
 - Organizer-verified levels, because strangers who join a group often overrate themselves.
 
-- Pre-test fixes (20 Dec 2026), after 5 walkthroughs on the live app before real users:
+- Pre-test fixes (14 Dec 2026), after 5 walkthroughs on the live app before real users:
   - After a paid player drops out, the game no longer says "Fully paid"; it shows "Booked, 1 spot waiting for payment" until the replacement pays.
   - The BenefitPay number is required when pay-to-lock is on, because players otherwise had no number to send money to.
   - Two players can no longer reply with the same name, so the organizer can tell them apart when confirming payments.
@@ -34,13 +34,19 @@
   - Venue commission terms can only be changed by an organizer of a game at that venue; everyone else sees them read-only.
 
 ## Still to do (checked 20 Dec 2026)
-- Test with at least 5 real users on their own phones using `KoraFlow_User_Test_Kit.pdf`, and save the evidence in `Evidence/User_Tests/`.
-- Fill in the yellow parts of `KoraFlow_MVP_Plan_and_User_Testing.docx` (Sections 4, 7, 8 and 9; everything else is done), then re-export the PDF.
-- Make one improvement round from the results and add it to "Changes made from evidence" above.
+- Re-export `KoraFlow_MVP_Plan_and_User_Testing.pdf` from Word (the .docx now has the test results).
+- Make one improvement round from the results (clearer payment status: "sent" vs "paid, spot locked", easy-to-find confirm controls and unpaid reminders, venue list of upcoming bookings with payment status) and add it to "Changes made from evidence" above.
 - Confirm the Railway volume is mounted at `/data` (the Docker image sets `DB_PATH=/data/koraflow.db`), so data survives a redeploy.
 
-## Done on 20 Dec 2026
+## User tests (15 to 19 Dec 2026)
+- 5 in-person tests: 2 organizers, 1 player, 2 venue representatives. 3 of 5 finished without help, organizers took 1 min 50 s and 2 min 30 s to create and share, 4 of 5 agreed to a live pilot, nobody got stuck.
+- Main finding: every tester wanted to be sure payments are real and recorded.
+- Full results in Sections 4 and 7 and the completed record sheets (Appendix B) of `KoraFlow_MVP_Plan_and_User_Testing.docx`, and in business plan Section 13 and Appendix I.
+
+## Done on 14 Dec 2026
 - AI pre-test: 5 walkthroughs of the live app, results in `Evidence/Pre_Test/KoraFlow_AI_PreTest_Results.pdf` (not user evidence).
 - The 6 fixes listed under "Changes made from evidence" deployed and checked on the live site.
+
+## Done on 20 Dec 2026
 - `go vet` and `go test` run on GitHub Actions on every push (`.github/workflows/text.yml`); all tests pass.
 - `KoraFlow_MVP_Plan_and_User_Testing.docx` rebuilt (the Word source was missing) with Sections 3, 5, 6, 8 and the new Section 9 brought up to date.

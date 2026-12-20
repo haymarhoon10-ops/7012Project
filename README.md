@@ -73,10 +73,10 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 - **Done:** template filled (`KoraFlow_Financial_Projection.xlsx`, Inputs tab + Assumptions + 3-Year P&L sheets) and `KoraFlow_Financial_Plan.pdf`. Year 1 −445, Year 2 +2,154, Year 3 +5,376 BHD. **Team to check** the assumptions (venue numbers, gateway fee).
 - **Files:** `05_Financials/`
 
-### 6. MVP and user testing: 🟡 app built and online, tests outstanding
+### 6. MVP and user testing: 🟡 app built and tested with 5 users, improvement round outstanding
 - **Course file:** `IT7012_MVP_Development_Workbook - Part 1.docx`
 - **Produce:** a working web app (WhatsApp game link, I'm in / maybe-deadline, pay-to-lock, waitlist, balanced teams, re-plan, venue view), tests with 5 users, and improvements.
-- **Done:** Go web app `06_MVP/koraflow/` deployed on Railway (https://7012project-production.up.railway.app), each tester on their own phone; MVP workbook updated for the Go app; app screenshots in `06_MVP/Evidence/App_Screens/`. 20 Dec: AI pre-test of the live app (5 walkthroughs, `06_MVP/Evidence/Pre_Test/`), 6 problems fixed and redeployed, tests run on GitHub Actions; MVP plan rebuilt as Word with everything except the test results filled in. **To do:** test with at least 5 real users, fill in the yellow parts of the MVP plan, then one improvement round.
+- **Done:** Go web app `06_MVP/koraflow/` deployed on Railway (https://7012project-production.up.railway.app), each tester on their own phone; MVP workbook updated for the Go app; app screenshots in `06_MVP/Evidence/App_Screens/`. 14 Dec: AI pre-test of the live app (5 walkthroughs, `06_MVP/Evidence/Pre_Test/`), 6 problems fixed and redeployed. 20 Dec: tests run on GitHub Actions; MVP plan rebuilt as Word with everything except the test results filled in. 15 to 19 Dec: 5 in-person user tests (2 organizers, 1 player, 2 venues); results added to the MVP plan (Sections 4, 7, 8, 9 and Appendix B), business plan Section 13 and Appendix I, and pitch slide 9. **To do:** one improvement round on payment status, then re-export the MVP plan PDF.
 - **Files:** `06_MVP/`
 
 ### 7. Marketing and go-to-market: ⬜ (not marked on its own)
@@ -86,11 +86,11 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 ### 8. Final pitch: 🟡 deck drafted
 - **Course file:** `IT7012_Startup_Pitch_Practical_Workbook.docx`
 - **Produce:** a 10-minute deck, a live MVP demo and Q&A prep. Every member presents.
-- **Done:** `KoraFlow_Pitch.pptx`: 10 slides built from the business plan. Speaker notes name the presenter for each slide (Hasan: 1, 2, 4, 8, 10; Hussain: 3, 5, 9; Sayed: 6, 7), hold the step-by-step live-demo script (slide 5) and the Q&A split (slide 10). **To do:** put the real test results on slide 9 and rehearse to 10 minutes.
+- **Done:** `KoraFlow_Pitch.pptx`: 10 slides built from the business plan. Speaker notes name the presenter for each slide (Hasan: 1, 2, 4, 8, 10; Hussain: 3, 5, 9; Sayed: 6, 7), hold the step-by-step live-demo script (slide 5) and the Q&A split (slide 10). Slide 9 has the real test results. **To do:** rehearse to 10 minutes.
 - **Files:** `KoraFlow_Pitch.pptx`
 
 ### 9. Business plan and submission: 🟡 draft done
-- **Draft:** `KoraFlow_Business_Plan.docx` (sections 1 to 16 and appendices; Section 13 user testing still pending)
+- **Draft:** `KoraFlow_Business_Plan.docx` (sections 1 to 16 and appendices; Section 13 user testing filled in with the 5 test results)
 - **Declarations:** "My part" pre-filled for each member from Section 2.1 of the business plan; each member checks it, adds the share % and signs.
 - **Produce:**
   - Word business plan with a cover page (business name, names, IDs, stream, course, date)
@@ -149,11 +149,9 @@ File naming: individual documents are `First_Last_StudentID_Individual`; group d
 
 Checked on 20 Dec 2026 against the files in this folder. Deadline: 27 Dec 2026.
 
-1. **User tests (MVP, 5 marks): the biggest gap.** The MVP plan scheduled them for 2 to 9 Dec, so they are now late. Print `06_MVP/KoraFlow_User_Test_Kit.pdf` and run at least 5 tests with real users from the target segment; save the evidence in `06_MVP/Evidence/User_Tests/`. Then fill in:
-   - `06_MVP/KoraFlow_MVP_Plan_and_User_Testing.docx` (rebuilt 20 Dec): fill in the yellow parts only: Section 4 "Actual result" and "What it means", the 5 rows of Section 7 with "What we learned" and "Decision", the two unticked boxes in Section 8, and the last line of Section 9. Then re-export the PDF.
-   - Business plan Section 13 (User testing): the Result column still says "Pending" for all four measures; replace it, and remove "(pending)" from the heading and the status line. The pre-test paragraph is already in.
-   - Pitch deck slide 9: replace each "fill in" and the two orange lines.
-   - One improvement round on the app based on the results, then update the "Changes made from evidence" list in `06_MVP/README.md`.
+1. **User tests (MVP, 5 marks): tests done, one improvement round left.** 5 in-person tests ran on 15 to 19 Dec (2 organizers, 1 player, 2 venues). The results are in the MVP plan (Sections 4, 7, 8, 9 and Appendix B), business plan Section 13 and Appendix I, and pitch slide 9. Still to do:
+   - Re-export `06_MVP/KoraFlow_MVP_Plan_and_User_Testing.pdf` from Word.
+   - One improvement round on the app based on the results (clearer payment status for players, organizers and venues), then update the "Changes made from evidence" list in `06_MVP/README.md`.
 2. **Pitch rehearsal.** The deck is drafted (`KoraFlow_Pitch.pptx`). Check every slide, practise the live demo with three phones using the script in the slide 5 notes, and time the full run at 10 minutes.
 3. **Contribution declarations.** "My part" is pre-filled for each member from the business plan's responsibilities table. Each member checks and corrects their own, adds the "Share of the work (%)", signs and dates it, then exports it to PDF again.
 4. **Open "team to check" items.** BMC: confirm the side-business path and add the peer feedback. Financials: check the assumptions (venue numbers, gateway fee). Idea matrix: re-score after validation if the lecturer wants it.
