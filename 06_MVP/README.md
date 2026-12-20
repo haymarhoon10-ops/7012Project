@@ -33,9 +33,14 @@
   - "Close replies now" is visible in the organizer panel instead of folded away.
   - Venue commission terms can only be changed by an organizer of a game at that venue; everyone else sees them read-only.
 
-## Still to do (checked 14 Dec 2026)
+## Still to do (checked 20 Dec 2026)
 - Test with at least 5 real users on their own phones using `KoraFlow_User_Test_Kit.pdf`, and save the evidence in `Evidence/User_Tests/`.
-- Fill in Section 7 of `KoraFlow_MVP_Plan_and_User_Testing.docx` ("What we learned" and "Decision" still say `[Team to complete]`) and the record sheets, then re-export the PDF.
+- Fill in the yellow parts of `KoraFlow_MVP_Plan_and_User_Testing.docx` (Sections 4, 7, 8 and 9; everything else is done), then re-export the PDF.
 - Make one improvement round from the results and add it to "Changes made from evidence" above.
 - Confirm the Railway volume is mounted at `/data` (the Docker image sets `DB_PATH=/data/koraflow.db`), so data survives a redeploy.
-- `go vet ./...` passes; run `go test ./...` in `koraflow/` on a PC where Windows Application Control does not block test programs.
+
+## Done on 20 Dec 2026
+- AI pre-test: 5 walkthroughs of the live app, results in `Evidence/Pre_Test/KoraFlow_AI_PreTest_Results.pdf` (not user evidence).
+- The 6 fixes listed under "Changes made from evidence" deployed and checked on the live site.
+- `go vet` and `go test` run on GitHub Actions on every push (`.github/workflows/text.yml`); all tests pass.
+- `KoraFlow_MVP_Plan_and_User_Testing.docx` rebuilt (the Word source was missing) with Sections 3, 5, 6, 8 and the new Section 9 brought up to date.

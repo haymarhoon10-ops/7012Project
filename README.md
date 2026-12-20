@@ -76,7 +76,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 ### 6. MVP and user testing: 🟡 app built and online, tests outstanding
 - **Course file:** `IT7012_MVP_Development_Workbook - Part 1.docx`
 - **Produce:** a working web app (WhatsApp game link, I'm in / maybe-deadline, pay-to-lock, waitlist, balanced teams, re-plan, venue view), tests with 5 users, and improvements.
-- **Done:** Go web app `06_MVP/koraflow/` deployed on Railway (https://7012project-production.up.railway.app), each tester on their own phone; MVP workbook updated for the Go app; app screenshots in `06_MVP/Evidence/App_Screens/`. **To do:** test with at least 5 real users, fill in Section 7 and the record sheets, then one improvement round.
+- **Done:** Go web app `06_MVP/koraflow/` deployed on Railway (https://7012project-production.up.railway.app), each tester on their own phone; MVP workbook updated for the Go app; app screenshots in `06_MVP/Evidence/App_Screens/`. 20 Dec: AI pre-test of the live app (5 walkthroughs, `06_MVP/Evidence/Pre_Test/`), 6 problems fixed and redeployed, tests run on GitHub Actions; MVP plan rebuilt as Word with everything except the test results filled in. **To do:** test with at least 5 real users, fill in the yellow parts of the MVP plan, then one improvement round.
 - **Files:** `06_MVP/`
 
 ### 7. Marketing and go-to-market: ⬜ (not marked on its own)
@@ -147,11 +147,11 @@ File naming: individual documents are `First_Last_StudentID_Individual`; group d
 
 ## What's left before submission
 
-Checked on 14 Dec 2026 against the files in this folder. Deadline: 27 Dec 2026.
+Checked on 20 Dec 2026 against the files in this folder. Deadline: 27 Dec 2026.
 
 1. **User tests (MVP, 5 marks): the biggest gap.** The MVP plan scheduled them for 2 to 9 Dec, so they are now late. Print `06_MVP/KoraFlow_User_Test_Kit.pdf` and run at least 5 tests with real users from the target segment; save the evidence in `06_MVP/Evidence/User_Tests/`. Then fill in:
-   - `06_MVP/KoraFlow_MVP_Plan_and_User_Testing.docx` Section 7: "What we learned and the most important change" and "Decision (continue, improve or change direction) and why" still say `[Team to complete]`, and the record sheets are empty.
-   - Business plan Section 13 (User testing): the Result column still says "Pending" for all four measures.
+   - `06_MVP/KoraFlow_MVP_Plan_and_User_Testing.docx` (rebuilt 20 Dec): fill in the yellow parts only: Section 4 "Actual result" and "What it means", the 5 rows of Section 7 with "What we learned" and "Decision", the two unticked boxes in Section 8, and the last line of Section 9. Then re-export the PDF.
+   - Business plan Section 13 (User testing): the Result column still says "Pending" for all four measures; replace it, and remove "(pending)" from the heading and the status line. The pre-test paragraph is already in.
    - Pitch deck slide 9: replace each "fill in" and the two orange lines.
    - One improvement round on the app based on the results, then update the "Changes made from evidence" list in `06_MVP/README.md`.
 2. **Pitch rehearsal.** The deck is drafted (`KoraFlow_Pitch.pptx`). Check every slide, practise the live demo with three phones using the script in the slide 5 notes, and time the full run at 10 minutes.
@@ -159,8 +159,8 @@ Checked on 14 Dec 2026 against the files in this folder. Deadline: 27 Dec 2026.
 4. **Open "team to check" items.** BMC: confirm the side-business path and add the peer feedback. Financials: check the assumptions (venue numbers, gateway fee). Idea matrix: re-score after validation if the lecturer wants it.
 5. **Evidence images.** Copy the original Venue1/Venue2 call-log screenshots, the 6 Google Forms charts and the 11 app screenshots straight from your phones/PC (not through a chat) over the copies in `03_Market_Validation/Evidence/` and `06_MVP/Evidence/App_Screens/`, then swap them into the business plan.
 6. **Final PDF exports.** After the edits above, re-export each changed .docx to PDF from Word. Tip: set Word's user name to the team member's own name (File → Options → General) first, because Word writes it into every file it saves.
-7. **Railway data volume.** Confirm in the Railway dashboard that a volume is mounted at `/data`. The Docker image already sets `DB_PATH=/data/koraflow.db`; without the volume, test data is lost on every redeploy.
-8. **Go tests.** `go vet ./...` passes (14 Dec, Go 1.27.4). `go test ./...` compiles but Windows Application Control on Hasan's PC blocks the test program from running. Run it on another PC, in WSL, or on Railway's build, and note the result here.
+7. **Railway data volume.** Confirm in the Railway dashboard that a volume is mounted at `/data` (the database was empty after the 20 Dec redeploy). The Docker image already sets `DB_PATH=/data/koraflow.db`; without the volume, test data is lost on every redeploy.
+8. **Go tests.** Done: Windows Application Control blocks test programs on Hasan's PC, so `.github/workflows/text.yml` runs `go vet` and `go test` on GitHub Actions on every push. All tests passed on 20 Dec. Check the Actions tab is green after the final push.
 9. **Moodle ZIP.** Hasan builds one ZIP named `01_01_202303596` (confirm the name with the lecturer), with the structure above, leaving out `_Archive/` and `README.md`. Never RAR.
 
 ## Deadline
