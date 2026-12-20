@@ -46,7 +46,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 - **Produce:** 6 ideas, weighted matrix with the brief's 11 criteria, reasons for every score, selection decision.
 - **Result:** KoraFlow 6.99 · Sufra 6.81 · FixMate 6.51 · Clinch 6.28 · FixFair 5.63 · AdaptFit AI 5.31
 - **Signed:** all three members, 5 Nov 2026.
-- **To do:** re-score after validation.
+- **Re-scored (20 Dec 2026):** KoraFlow rises from 6.99 to 7.38 using validation and user-test evidence (sheet `5 Re-score after validation`).
 - **Files:** `02_Idea_Evaluation/Idea_Evaluation_Matrix.xlsx`
 
 ### 3. Customer and market validation: ✅
@@ -76,7 +76,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 ### 6. MVP and user testing: 🟡 app built and tested with 5 users, improvement round outstanding
 - **Course file:** `IT7012_MVP_Development_Workbook - Part 1.docx`
 - **Produce:** a working web app (WhatsApp game link, I'm in / maybe-deadline, pay-to-lock, waitlist, balanced teams, re-plan, venue view), tests with 5 users, and improvements.
-- **Done:** Go web app `06_MVP/koraflow/` deployed on Railway (https://7012project-production.up.railway.app), each tester on their own phone; MVP workbook updated for the Go app; app screenshots in `06_MVP/Evidence/App_Screens/`. 14 Dec: AI pre-test of the live app (5 walkthroughs, `06_MVP/Evidence/Pre_Test/`), 6 problems fixed and redeployed. 20 Dec: tests run on GitHub Actions; MVP plan rebuilt as Word with everything except the test results filled in. 15 to 19 Dec: 5 in-person user tests (2 organizers, 1 player, 2 venues); results added to the MVP plan (Sections 4, 7, 8, 9 and Appendix B), business plan Section 13 and Appendix I, and pitch slide 9. **To do:** one improvement round on payment status, then re-export the MVP plan PDF.
+- **Done:** Go web app `06_MVP/koraflow/` deployed on Railway (https://7012project-production.up.railway.app), each tester on their own phone; MVP workbook updated for the Go app; app screenshots in `06_MVP/Evidence/App_Screens/`. 14 Dec: AI pre-test of the live app (5 walkthroughs, `06_MVP/Evidence/Pre_Test/`), 6 problems fixed and redeployed. 20 Dec: tests run on GitHub Actions; MVP plan rebuilt as Word with everything except the test results filled in. 15 to 19 Dec: 5 in-person user tests (2 organizers, 1 player, 2 venues); results added to the MVP plan (Sections 4, 7, 8, 9 and Appendix B), business plan Section 13 and Appendix I, and pitch slide 9. **To do:** one improvement round on payment status (MVP plan PDF re-exported 20 Dec).
 - **Files:** `06_MVP/`
 
 ### 7. Marketing and go-to-market: ⬜ (not marked on its own)
@@ -116,7 +116,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started
 
 ## Working folder
 
-Each Word file sits next to its PDF in the numbered folder (for example `04_BMC/KoraFlow_BMC_Workbook.docx` and `.pdf`). The PDFs were re-exported from Word on 14 Dec 2026. After editing a Word file, use File → Save As → PDF in Word and save over the PDF beside it. Before zipping, leave the .docx files out of the ZIP unless the lecturer wants them (the business plan is the exception: it is submitted as .docx).
+Each Word file sits next to its PDF in the numbered folder (for example `04_BMC/KoraFlow_BMC_Workbook.docx` and `.pdf`). The PDFs were re-exported from Word on 14 Dec 2026 (BMC workbook and MVP plan updated on 20 Dec 2026). After editing a Word file, use File → Save As → PDF in Word and save over the PDF beside it. Before zipping, leave the .docx files out of the ZIP unless the lecturer wants them (the business plan is the exception: it is submitted as .docx).
 
 Not submitted: `_Archive/` (older PDF exports, the course brief and templates in `_Archive/00_Course_Materials/`, the roadmap, `00_Requirements_Checklist.md`, `Course_Slide_Reference.md`, the Milestone 3 pack and `_Archive/_Working/`) and this `README.md`.
 
@@ -150,11 +150,11 @@ File naming: individual documents are `First_Last_StudentID_Individual`; group d
 Checked on 20 Dec 2026 against the files in this folder. Deadline: 27 Dec 2026.
 
 1. **User tests (MVP, 5 marks): tests done, one improvement round left.** 5 in-person tests ran on 15 to 19 Dec (2 organizers, 1 player, 2 venues). The results are in the MVP plan (Sections 4, 7, 8, 9 and Appendix B), business plan Section 13 and Appendix I, and pitch slide 9. Still to do:
-   - Re-export `06_MVP/KoraFlow_MVP_Plan_and_User_Testing.pdf` from Word.
+   - Done 20 Dec: `06_MVP/KoraFlow_MVP_Plan_and_User_Testing.pdf` and `04_BMC/KoraFlow_BMC_Workbook.pdf` re-exported from Word.
    - One improvement round on the app based on the results (clearer payment status for players, organizers and venues), then update the "Changes made from evidence" list in `06_MVP/README.md`.
 2. **Pitch rehearsal.** The deck is drafted (`KoraFlow_Pitch.pptx`). Check every slide, practise the live demo with three phones using the script in the slide 5 notes, and time the full run at 10 minutes.
 3. **Contribution declarations.** "My part" is pre-filled for each member from the business plan's responsibilities table. Each member checks and corrects their own, adds the "Share of the work (%)", signs and dates it, then exports it to PDF again.
-4. **Open "team to check" items.** BMC: confirm the side-business path and add the peer feedback. Financials: check the assumptions (venue numbers, gateway fee). Idea matrix: re-score after validation if the lecturer wants it.
+4. **Open "team to check" items.** BMC: confirm the side-business path and add the peer feedback. Financials: check the assumptions (venue numbers, gateway fee). Idea matrix: re-scored with evidence on 20 Dec (sheet 5); confirm the team sign-off line (`______`).
 5. **Evidence images.** Copy the original Venue1/Venue2 call-log screenshots, the 6 Google Forms charts and the 11 app screenshots straight from your phones/PC (not through a chat) over the copies in `03_Market_Validation/Evidence/` and `06_MVP/Evidence/App_Screens/`, then swap them into the business plan.
 6. **Final PDF exports.** After the edits above, re-export each changed .docx to PDF from Word. Tip: set Word's user name to the team member's own name (File → Options → General) first, because Word writes it into every file it saves.
 7. **Railway data volume.** Confirm in the Railway dashboard that a volume is mounted at `/data` (the database was empty after the 20 Dec redeploy). The Docker image already sets `DB_PATH=/data/koraflow.db`; without the volume, test data is lost on every redeploy.

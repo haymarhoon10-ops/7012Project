@@ -34,7 +34,6 @@
   - Venue commission terms can only be changed by an organizer of a game at that venue; everyone else sees them read-only.
 
 ## Still to do (checked 20 Dec 2026)
-- Re-export `KoraFlow_MVP_Plan_and_User_Testing.pdf` from Word (the .docx now has the test results).
 - Make one improvement round from the results (clearer payment status: "sent" vs "paid, spot locked", easy-to-find confirm controls and unpaid reminders, venue list of upcoming bookings with payment status) and add it to "Changes made from evidence" above.
 - Confirm the Railway volume is mounted at `/data` (the Docker image sets `DB_PATH=/data/koraflow.db`), so data survives a redeploy.
 
@@ -50,3 +49,4 @@
 ## Done on 20 Dec 2026
 - `go vet` and `go test` run on GitHub Actions on every push (`.github/workflows/text.yml`); all tests pass.
 - `KoraFlow_MVP_Plan_and_User_Testing.docx` rebuilt (the Word source was missing) with Sections 3, 5, 6, 8 and the new Section 9 brought up to date.
+- `KoraFlow_MVP_Plan_and_User_Testing.pdf` re-exported from Word.
