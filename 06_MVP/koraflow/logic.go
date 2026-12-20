@@ -158,6 +158,10 @@ func (g *Game) FullyPaidCount() int {
 	return n
 }
 
+// AllPaidNow is true while every spot is currently paid. PrepaidAt stays set once the booking
+// was fully prepaid, but a paid drop-out can leave a spot waiting for its replacement's payment.
+func (g *Game) AllPaidNow() bool { return g.FullyPaidCount() >= g.Needed }
+
 func (g *Game) DeadlinePassed(now time.Time) bool { return g.Closed || !now.Before(g.Deadline) }
 func (g *Game) Started(now time.Time) bool        { return !now.Before(g.Kickoff) }
 func (g *Game) Short() int                        { return max(0, g.Needed-len(g.Committed())) }
@@ -246,6 +250,12 @@ func (g *Game) Join(name, device string, skill int, intent string, now time.Time
 	}
 	if len(g.Players) >= maxPlayers {
 		return nil, "", UserErr("This game has reached the maximum number of people.")
+	}
+	// Two people with the same name confuse the organizer when confirming payments.
+	for _, o := range g.Players {
+		if o.Status != StOut && strings.EqualFold(o.Name, name) {
+			return nil, "", UserErr("Someone called " + name + " has already replied. Add a surname or nickname so the organizer can tell you apart.")
+		}
 	}
 	p := &Player{Device: device, Name: name, Status: StOut, Skill: clampSkill(skill), JoinedAt: now}
 	g.Players = append(g.Players, p)
@@ -528,7 +538,10 @@ func (g *Game) Cancel(now time.Time) error {
 	g.Cancelled = true
 	g.Teams = nil
 	for _, p := range g.Players {
-		if p.PaidFils > 0 {
+		if p.Organizer {
+			// The organizer collected the money, so there is nothing to refund to themselves.
+			p.PaidFils = 0
+		} else if p.PaidFils > 0 {
 			p.RefundFils += p.PaidFils
 			p.PaidFils = 0
 			p.RefundState = RefundOwed

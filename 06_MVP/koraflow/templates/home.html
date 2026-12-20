@@ -62,9 +62,9 @@
     <div class="formsec">Payments</div>
     <label class="check" style="margin-top:12px"><input type="checkbox" name="pay_lock" value="1"{{if .Form.PayLock}} checked{{end}}>
       <span>Players pay their share to lock a spot<br><span class="hint">Switch off for a reliable group that settles up later.</span></span></label>
-    <label for="pay_to">Where players send money (optional)</label>
+    <label for="pay_to">BenefitPay number players send money to</label>
     <input type="text" id="pay_to" name="pay_to" maxlength="60" placeholder="BenefitPay number, e.g. 3xxx xxxx" value="{{.Form.PayTo}}">
-    <div class="hint">Shown to everyone with the game link. Payments stay in BenefitPay: you mark each player as paid.</div>
+    <div class="hint">Needed when players pay to lock. Shown to everyone with the game link. Payments stay in BenefitPay: you mark each player as paid.</div>
     <button type="submit" class="full" style="margin-top:22px">Create game & get the link →</button>
   </form>
 </div>

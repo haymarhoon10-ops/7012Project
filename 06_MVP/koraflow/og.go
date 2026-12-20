@@ -296,8 +296,10 @@ func (a *App) gameOG(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case g.Cancelled:
 		c.Badge, c.Progress = "CANCELLED", -1
-	case g.PrepaidAt != nil:
+	case g.PrepaidAt != nil && g.AllPaidNow():
 		c.Badge = "FULLY PAID"
+	case g.PrepaidAt != nil:
+		c.Badge = "BOOKED"
 	case g.Started(now):
 		c.Badge = "KICKED OFF"
 	case g.Short() == 0:

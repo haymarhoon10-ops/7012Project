@@ -45,11 +45,14 @@
     {{if $g.PayLock}}<div class="legend"><span class="l-paid">{{.Paid}} paid</span><span class="l-in">{{.In}} in</span>{{if .Waiting}}<span>{{.Waiting}} waiting</span>{{end}}</div>{{else if .Waiting}}<div class="legend"><span>{{.Waiting}} on the waitlist</span></div>{{end}}
   </div>
   {{if $g.Cancelled}}<div class="note bad"><b>This game was cancelled.</b>Anyone who paid will be refunded by {{$g.Organizer}}.</div>
-  {{else if $g.PrepaidAt}}<div class="note good"><b>Booking confirmed ✅</b>Every spot is paid, so the pitch is fully prepaid.</div>{{end}}
+  {{else if and $g.PrepaidAt .AllPaid}}<div class="note good"><b>Booking confirmed ✅</b>Every spot is paid, so the pitch is fully prepaid.</div>
+  {{else if $g.PrepaidAt}}<div class="note warn"><b>Booking still covered</b>A paid player dropped out, so {{.Unpaid}} spot{{if ne .Unpaid 1}}s are{{else}} is{{end}} waiting for payment. The player who left is refunded once their replacement pays.</div>{{end}}
+  {{if not $g.Cancelled}}
   <div class="btns">
     <a class="btn wa" href="{{.WAInvite}}" target="_blank" rel="noopener">{{template "wa-icon"}}Share to WhatsApp</a>
     <button type="button" class="ghost" data-copy="{{.URL}}" data-copied="Link copied. Paste it in your group.">Copy link</button>
   </div>
+  {{end}}
 </div>
 
 <!-- Your spot -->
@@ -151,10 +154,15 @@
   <div class="btns" style="margin-top:8px">
     {{if or .SpotsLeft (and $g.PayLock (lt .Paid $g.Needed))}}<a class="btn wa" href="{{.WANudge}}" target="_blank" rel="noopener">{{template "wa-icon"}}{{if .SpotsLeft}}Ask the group for {{.SpotsLeft}} more{{else}}Remind the group to pay{{end}}</a>{{end}}
   </div>
+  {{if and (not $g.Closed) (not .DeadlinePassed) (not .Started)}}
+  <form method="post" action="/g/{{$g.ID}}/org" style="margin-top:8px"><button class="soft sm" name="action" value="close" data-confirm="Close replies now? Everyone on maybe will be released.">Close replies now</button>
+    <span class="hint">Don't want to wait for {{when $g.Deadline}}? Maybes are released and the waitlist fills open spots.</span></form>
+  {{end}}
   {{end}}
 
   <details class="more" id="orgtools" style="margin-top:10px">
     <summary>More organizer tools</summary>
+    {{if not $g.Cancelled}}
     <div class="tool">
       <p>Add a player who replied in the group instead of opening the link. If they open the link later with the same name, the spot becomes theirs.</p>
       <form method="post" action="/g/{{$g.ID}}/org" class="inline">
@@ -163,11 +171,6 @@
         <select name="skill" style="max-width:90px">{{range .Skills}}<option value="{{.}}"{{if eq . 3}} selected{{end}}>{{.}}</option>{{end}}</select>
         <button class="sm">Add</button>
       </form>
-    </div>
-    {{if and (not $g.Closed) (not $g.Cancelled)}}
-    <div class="tool">
-      <p>Close replies now instead of waiting for {{when $g.Deadline}}. Maybes are released and the waitlist fills open spots.</p>
-      <form method="post" action="/g/{{$g.ID}}/org"><button class="soft sm" name="action" value="close" data-confirm="Close replies now? Everyone on maybe will be released.">Close replies now</button></form>
     </div>
     {{end}}
     {{if and $g.PayLock .DeadlinePassed (not $g.Cancelled) (lt .Paid .In)}}
@@ -188,6 +191,7 @@
       <div class="btns"><button type="button" class="soft sm" data-copy="{{.AdminURL}}" data-copied="Organizer link copied. Keep it private.">Copy organizer link</button>
         <a class="btn soft sm" href="{{.WAShareAdmin}}" target="_blank" rel="noopener">Send to a co-organizer</a></div>
     </div>
+    {{if not $g.Cancelled}}
     <div class="tool">
       <p>Demo tools for a live demo or a test on one phone.</p>
       <form method="post" action="/g/{{$g.ID}}/org" class="btns">
@@ -195,6 +199,7 @@
         {{if $g.PayLock}}<button class="soft sm" name="action" value="demopay">Demo players pay</button>{{end}}
       </form>
     </div>
+    {{end}}
     {{if not $g.Cancelled}}
     <div class="tool">
       <p>Cancel the game. Everyone who paid will be listed for a refund.</p>

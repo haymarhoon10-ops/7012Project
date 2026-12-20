@@ -162,6 +162,7 @@ func TestHTTPFlow(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() { db.Close() }) // Windows can't delete the temp folder while the database is open.
 	app, err := newApp(db, "")
 	if err != nil {
 		t.Fatal(err)

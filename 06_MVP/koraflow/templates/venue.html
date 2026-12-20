@@ -23,12 +23,17 @@
 </div>
 <div class="card">
   <h2>Terms</h2>
+  {{if .CanEdit}}
   <form method="post" action="/venues/{{.V.Slug}}">
     <label for="rate">Commission on new, prepaid bookings only</label>
     <select id="rate" name="rate">{{range .Rates}}<option value="{{.}}"{{if eq . $.V.RateBP}} selected{{end}}>{{if eq . 300}}3%{{else if eq . 400}}4%{{else}}5%{{end}}</option>{{end}}</select>
     <label class="check" style="margin-top:14px"><input type="checkbox" name="trial" value="1"{{if .V.Trial}} checked{{end}}><span>Free trial period (no commission)</span></label>
     <button class="sm" style="margin-top:12px">Save terms</button>
   </form>
+  {{else}}
+  <p>Commission: <b>{{if eq .V.RateBP 300}}3%{{else if eq .V.RateBP 400}}4%{{else}}5%{{end}}</b> on new, prepaid bookings only{{if .V.Trial}}, with a free trial (no commission yet){{end}}.</p>
+  <p class="hint">Only an organizer of a game at this venue can change the terms.</p>
+  {{end}}
   <p class="hint">Commission is never charged on the venue's existing regulars, as both venues asked in our interviews.</p>
 </div>
 {{end}}

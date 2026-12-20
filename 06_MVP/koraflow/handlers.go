@@ -207,6 +207,9 @@ func (a *App) createGame(w http.ResponseWriter, r *http.Request) {
 	case errName != nil:
 		bad("Add your name so players know who's organizing.")
 		return
+	case f.PayLock && f.PayTo == "":
+		bad("Add the BenefitPay number players should send their share to, or switch off \"Players pay their share to lock a spot\".")
+		return
 	}
 	g := &Game{
 		ID: newID(), AdminToken: newToken(), Title: f.Title, Venue: f.Venue, VenueSlug: slugify(f.Venue),
@@ -258,7 +261,8 @@ type GameView struct {
 	WAInvite, WANudge, WATeams, WAShareAdmin   string
 	Share, Cost                                string
 	In, Paid, Waiting, Pct, PaidPct, SpotsLeft int
-	DeadlinePassed, Started, Full              bool
+	Unpaid                                     int
+	DeadlinePassed, Started, Full, AllPaid     bool
 	MyDue                                      string
 	Rows                                       []PlayerRow
 	Groups                                     []Group
@@ -317,12 +321,16 @@ func (a *App) buildView(r *http.Request, g *Game) *GameView {
 	v.Pct = min(100, v.In*100/g.Needed)
 	v.PaidPct = min(100, v.Paid*100/g.Needed)
 	v.DeadlinePassed, v.Started = g.DeadlinePassed(now), g.Started(now)
+	v.AllPaid, v.Unpaid = g.AllPaidNow(), max(0, g.Needed-v.Paid)
 
 	switch {
 	case g.Cancelled:
 		v.Status, v.StatusClass = "Cancelled", "bad"
-	case g.PrepaidAt != nil:
+	case g.PrepaidAt != nil && g.AllPaidNow():
 		v.Status, v.StatusClass = "Fully paid · booking confirmed", "good"
+	case g.PrepaidAt != nil && !v.Started:
+		n := g.Needed - v.Paid
+		v.Status, v.StatusClass = fmt.Sprintf("Booked · %d spot%s waiting for payment", n, map[bool]string{true: "", false: "s"}[n == 1]), "info"
 	case v.Started:
 		v.Status, v.StatusClass = "Kicked off", "muted"
 	case v.Full && g.PayLock:
@@ -811,14 +819,37 @@ func (a *App) venue(w http.ResponseWriter, r *http.Request) {
 	a.render(w, "venue", map[string]any{
 		"V": v, "Rows": rows, "Prepaid": prepaid, "Value": bhdNum(value), "Refills": refills,
 		"Commission": bhd(commission), "Rates": []int{300, 400, 500}, "Flash": takeFlash(w, r),
+		"CanEdit": a.canEditVenue(r, slug),
 		"OGImage": a.base(r) + "/og.jpg", "URL": a.base(r) + "/venues/" + slug,
 	})
+}
+
+// canEditVenue is true for an organizer of a game at this venue (this phone holds that game's organizer
+// link). Anyone else only sees the terms, so a visitor can't change a venue's commission.
+func (a *App) canEditVenue(r *http.Request, slug string) bool {
+	for _, c := range r.Cookies() {
+		if !strings.HasPrefix(c.Name, "kfa_") {
+			continue
+		}
+		var tok string
+		err := a.db.QueryRow(`SELECT admin_token FROM games WHERE id = ? AND venue_slug = ?`,
+			strings.TrimPrefix(c.Name, "kfa_"), slug).Scan(&tok)
+		if err == nil && subtle.ConstantTimeCompare([]byte(c.Value), []byte(tok)) == 1 {
+			return true
+		}
+	}
+	return false
 }
 
 func (a *App) venueTerms(w http.ResponseWriter, r *http.Request) {
 	slug := r.PathValue("slug")
 	if _, err := loadVenue(a.db, slug); err != nil {
 		a.fail(w, r, err)
+		return
+	}
+	if !a.canEditVenue(r, slug) {
+		flash(w, r, "Only an organizer of a game at this venue can change the terms.")
+		http.Redirect(w, r, "/venues/"+slug, http.StatusSeeOther)
 		return
 	}
 	rate, _ := strconv.Atoi(r.FormValue("rate"))

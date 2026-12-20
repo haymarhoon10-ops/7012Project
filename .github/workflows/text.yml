@@ -1,0 +1,20 @@
+# Runs the KoraFlow tests on GitHub's servers on every push, because Windows
+# Application Control blocks Go test programs on the team's PCs.
+name: KoraFlow tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 06_MVP/koraflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: 06_MVP/koraflow/go.mod
+          cache-dependency-path: 06_MVP/koraflow/go.sum
+      - run: go vet ./...
+      - run: go test -v ./...

@@ -25,6 +25,14 @@
 - Moved from one shared phone to a real link on each player's phone, so the test matches real use in a WhatsApp group.
 - Organizer-verified levels, because strangers who join a group often overrate themselves.
 
+- Pre-test fixes (20 Dec 2026), after 5 walkthroughs on the live app before real users:
+  - After a paid player drops out, the game no longer says "Fully paid"; it shows "Booked, 1 spot waiting for payment" until the replacement pays.
+  - The BenefitPay number is required when pay-to-lock is on, because players otherwise had no number to send money to.
+  - Two players can no longer reply with the same name, so the organizer can tell them apart when confirming payments.
+  - On cancel, the organizer is no longer told to refund their own share, and the share and add-player buttons are hidden.
+  - "Close replies now" is visible in the organizer panel instead of folded away.
+  - Venue commission terms can only be changed by an organizer of a game at that venue; everyone else sees them read-only.
+
 ## Still to do (checked 14 Dec 2026)
 - Test with at least 5 real users on their own phones using `KoraFlow_User_Test_Kit.pdf`, and save the evidence in `Evidence/User_Tests/`.
 - Fill in Section 7 of `KoraFlow_MVP_Plan_and_User_Testing.docx` ("What we learned" and "Decision" still say `[Team to complete]`) and the record sheets, then re-export the PDF.
